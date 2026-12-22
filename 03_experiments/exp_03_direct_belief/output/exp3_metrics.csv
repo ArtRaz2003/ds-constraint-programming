@@ -1,0 +1,16 @@
+experiment,adapter,time_ms,peak_kb,evaluated,target_size,matched,bel_value
+exp3_direct_belief,Generate-and-Test,338.467,1.2,59049,2,64,1.0
+exp3_direct_belief,CP-SAT (OR-Tools),4.876,38.28,64,2,64,1.0
+exp3_direct_belief,Bitmask CP,0.475,5.77,290,2,64,1.0
+exp3_direct_belief,Generate-and-Test,350.255,1.2,59049,5,64,1.0
+exp3_direct_belief,CP-SAT (OR-Tools),4.67,38.82,64,5,64,1.0
+exp3_direct_belief,Bitmask CP,0.606,5.73,528,5,64,1.0
+exp3_direct_belief,Generate-and-Test,330.343,1.2,59049,10,64,1.0
+exp3_direct_belief,CP-SAT (OR-Tools),5.111,39.46,64,10,64,1.0
+exp3_direct_belief,Bitmask CP,0.71,5.79,483,10,64,1.0
+exp3_direct_belief,Generate-and-Test,331.894,1.2,59049,15,64,1.0
+exp3_direct_belief,CP-SAT (OR-Tools),4.851,39.57,64,15,64,1.0
+exp3_direct_belief,Bitmask CP,0.586,6.94,309,15,64,1.0
+exp3_direct_belief,Generate-and-Test,360.439,1.2,59049,20,64,1.0
+exp3_direct_belief,CP-SAT (OR-Tools),5.053,41.16,64,20,64,1.0
+exp3_direct_belief,Bitmask CP,0.697,7.45,489,20,64,1.0

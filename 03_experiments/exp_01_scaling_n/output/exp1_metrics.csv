@@ -1,0 +1,23 @@
+experiment,n_masses,q_focals,universe_size,total_combinations,adapter,time_ms,peak_kb,evaluated,non_empty,conflict_k
+exp1_scaling_n,6,3,20,729,Generate-and-Test (baseline),4.727,1.96,729,13,0.998662
+exp1_scaling_n,6,3,20,729,Pairwise frozenset (DSha-style),0.176,2.89,54,21,0.998662
+exp1_scaling_n,6,3,20,729,CP-SAT (OR-Tools),6.287,22.62,13,13,0.998662
+exp1_scaling_n,6,3,20,729,Bitmask CP (Propagation),0.376,6.86,35,13,0.998662
+exp1_scaling_n,8,3,20,6561,Generate-and-Test (baseline),57.763,1.77,6561,3,0.999832
+exp1_scaling_n,8,3,20,6561,Pairwise frozenset (DSha-style),0.148,2.04,42,17,0.999832
+exp1_scaling_n,8,3,20,6561,CP-SAT (OR-Tools),2.577,25.71,3,3,0.999832
+exp1_scaling_n,8,3,20,6561,Bitmask CP (Propagation),0.337,6.62,10,3,0.999832
+exp1_scaling_n,10,3,20,59049,Generate-and-Test (baseline),617.251,1.73,59049,16,0.998158
+exp1_scaling_n,10,3,20,59049,Pairwise frozenset (DSha-style),0.203,3.23,69,29,0.998158
+exp1_scaling_n,10,3,20,59049,CP-SAT (OR-Tools),3.618,30.36,16,16,0.998158
+exp1_scaling_n,10,3,20,59049,Bitmask CP (Propagation),0.446,8.27,36,16,0.998158
+exp1_scaling_n,12,3,20,531441,Generate-and-Test (baseline),6463.497,1.91,531441,8,0.999956
+exp1_scaling_n,12,3,20,531441,Pairwise frozenset (DSha-style),0.218,3.67,78,30,0.999956
+exp1_scaling_n,12,3,20,531441,CP-SAT (OR-Tools),3.441,35.98,8,8,0.999956
+exp1_scaling_n,12,3,20,531441,Bitmask CP (Propagation),0.475,8.96,23,8,0.999956
+exp1_scaling_n,13,3,20,1594323,Pairwise frozenset (DSha-style),0.198,2.5,57,24,0.999474
+exp1_scaling_n,13,3,20,1594323,CP-SAT (OR-Tools),5.538,39.1,64,64,0.999474
+exp1_scaling_n,13,3,20,1594323,Bitmask CP (Propagation),0.492,8.0,133,64,0.999474
+exp1_scaling_n,14,3,20,4782969,Pairwise frozenset (DSha-style),0.239,2.72,69,27,1.0
+exp1_scaling_n,14,3,20,4782969,CP-SAT (OR-Tools),3.501,37.35,12,12,1.0
+exp1_scaling_n,14,3,20,4782969,Bitmask CP (Propagation),0.441,8.05,29,12,1.0

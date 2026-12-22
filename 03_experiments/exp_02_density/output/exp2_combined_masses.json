@@ -1,0 +1,47 @@
+{
+  "Very Sparse (|F|=2..4)": {
+    "non_empty_intersections": 8,
+    "conflict_k": 0.9999100398,
+    "num_focal_elements_out": 1,
+    "top_10_masses": {
+      "4": 1.0
+    }
+  },
+  "Sparse (|F|=4..6)": {
+    "non_empty_intersections": 72,
+    "conflict_k": 0.9943259674,
+    "num_focal_elements_out": 1,
+    "top_10_masses": {
+      "4": 1.0
+    }
+  },
+  "Medium (|F|=7..10)": {
+    "non_empty_intersections": 164,
+    "conflict_k": 0.9829993714,
+    "num_focal_elements_out": 5,
+    "top_10_masses": {
+      "9": 0.5036756388,
+      "10": 0.350295563,
+      "4": 0.0858445046,
+      "13": 0.0559193298,
+      "1": 0.0042649638
+    }
+  },
+  "Dense (|F|=12..16)": {
+    "non_empty_intersections": 5221,
+    "conflict_k": 0.1809821111,
+    "num_focal_elements_out": 215,
+    "top_10_masses": {
+      "16": 0.1099764196,
+      "9": 0.0939378557,
+      "10": 0.0722815616,
+      "16,17": 0.05290843,
+      "16,18": 0.0399640079,
+      "18": 0.037759469,
+      "10,16": 0.0285582947,
+      "17": 0.0251484085,
+      "5": 0.0241317262,
+      "13": 0.0226522386
+    }
+  }
+}

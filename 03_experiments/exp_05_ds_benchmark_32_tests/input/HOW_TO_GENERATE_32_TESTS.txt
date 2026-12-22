@@ -1,0 +1,9 @@
+Полный набор из 32 входных тестов (small, medium, large, xlarge, stress, special_conflict)
+генерируется встроенным скриптом официального репозитория DS-Benchmark:
+
+    git clone https://github.com/DM-groups/DS-Benchmark.git
+    cd DS-Benchmark
+    # скопировать файлы из 02_code/ds_benchmark_cp_addon/ в корень DS-Benchmark
+    python scripts/run_benchmark.py --adapters our cp_sat cp_bitmask
+
+В качестве образцов структуры DASS-файлов приложены example_2.1.json и reference_template.json.

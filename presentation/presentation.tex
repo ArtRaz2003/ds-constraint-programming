@@ -1,0 +1,498 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Оформление в фирменном стиле СПбПУ
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{spbpuGreen}{RGB}{27,107,58}
+\definecolor{spbpuDark}{RGB}{20,65,38}
+\definecolor{spbpuLight}{RGB}{235,245,239}
+\definecolor{accentBg}{RGB}{255,248,225}
+\definecolor{accentBorder}{RGB}{186,120,0}
+\definecolor{codeBg}{RGB}{247,248,250}
+
+\setbeamercolor{palette primary}{bg=spbpuGreen,fg=white}
+\setbeamercolor{palette secondary}{bg=spbpuDark,fg=white}
+\setbeamercolor{palette tertiary}{bg=spbpuDark,fg=white}
+\setbeamercolor{structure}{fg=spbpuGreen}
+\setbeamercolor{titlelike}{bg=spbpuGreen,fg=white}
+\setbeamercolor{block title}{bg=spbpuGreen,fg=white}
+\setbeamercolor{block body}{bg=spbpuLight,fg=black}
+\setbeamercolor{block title alerted}{bg=accentBorder,fg=white}
+\setbeamercolor{block body alerted}{bg=accentBg,fg=black}
+\setbeamertemplate{navigation symbols}{}
+
+% Крупные и чёткие номера страниц в нижнем колонтитуле
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.8ex,dp=1.2ex,leftskip=2ex]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.44\paperwidth,ht=2.8ex,dp=1.2ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.8ex,dp=1.2ex,right,rightskip=2ex]{date in head/foot}%
+      \normalsize\textbf{Слайд \insertframenumber{} / \inserttotalframenumber}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codeBg},
+  frame=single,
+  rulecolor=\color{spbpuGreen!40},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  numbers=none
+}
+
+\title[Внедрение CP в ТДШ]{Внедрение Constraint Programming в фреймворки теории Демпстера~--- Шейфера}
+\subtitle{Практическое задание 1.6 по дисциплине «Методы принятия решений»}
+\author[Разбежкин А. В. (СПбПУ)]{Разбежкин Артём Вадимович}
+\institute{СПбПУ, ИКНК ВШ ПИ}
+\date{2026}
+
+\begin{document}
+
+% =========================================================================
+% Слайд 1: Титульный лист (по шаблону курса)
+% =========================================================================
+\begin{frame}[plain]
+\maketitle
+\small
+\begin{tabular}[t]{@{}l@{\hspace{1pt}}p{.56\textwidth}@{}}
+\qquad \qquad \qquad \qquad \qquad \qquad Выполнил студент группы 5140903/50401: \\
+\qquad \qquad \qquad \qquad \qquad \qquad Разбежкин Артём Вадимович
+\end{tabular}%
+
+\begin{tabular}[t]{@{}l@{\hspace{1pt}}p{.32\textwidth}@{}}
+\\
+\qquad \qquad \qquad \qquad \qquad \qquad Руководитель:\\
+\qquad \qquad \qquad \qquad \qquad \qquad Старший преподаватель В. А. Пархоменко
+\end{tabular}%
+\end{frame}
+
+% =========================================================================
+% Слайд 2: Структура доклада
+% =========================================================================
+\begin{frame}{Структура доклада}
+  \tableofcontents
+\end{frame}
+
+% =========================================================================
+\section{Актуальность и цель работы}
+% =========================================================================
+\begin{frame}{Актуальность и цель практической работы №~1.6}
+  \footnotesize
+  \begin{block}{Вычислительная проблема}
+    Комбинирование $n$ источников в теории Демпстера~--- Шейфера (ТДШ)~--- \#P-полная задача (Orponen, 1990): схема \emph{generate-and-test} перебирает $\prod_{i=1}^{n} q_i$ комбинаций, большинство которых на разреженных данных дают пустое пересечение (конфликт).
+  \end{block}
+  \vspace{0.25em}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Базовые работы:}
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \textbf{Калцунидис, Карали (IPMU 2020):} парадигма \emph{constrain-and-generate} (CP) отсекает конфликты до перебора; открытая проблема~--- накладные расходы решателя на плотных множествах.
+        \item \textbf{Пархоменко, Новиков, Плеханов (КИО, 2026):} библиотека \texttt{DSha} и бенчмарк \texttt{DS-Benchmark}; профилирование выявило узкое место~--- операции над \texttt{set}/\texttt{frozenset}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Цель работы 1.6:}
+      \begin{enumerate}\setlength{\itemsep}{2pt}
+        \item Внедрить в \texttt{DS-Benchmark} два CP-адаптера: \texttt{cp\_sat} (OR-Tools CP-SAT) и \texttt{cp\_bitmask} (битовые маски).
+        \item Обеспечить импорт JSON/CSV и автосверку с эталонным выходом.
+        \item Экспериментально определить границы применимости CP-подхода.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\section{Математическая постановка проблемы}
+% =========================================================================
+\begin{frame}{Математическая постановка (1/2): базовые понятия ТДШ}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \textbf{Основные определения:}
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item \textbf{Фрейм различения} $\Theta = \{u_1,\dots,u_M\}$~--- множество попарно несовместных элементарных гипотез.
+        \item \textbf{Функция масс (BPA)} $m : 2^\Theta \to [0,1]$ задаёт вес уверенности каждому подмножеству гипотез:
+        \[
+          m(\emptyset) = 0, \qquad \sum_{A \subseteq \Theta} m(A) = 1.
+        \]
+        Подмножества с $m(A) > 0$~--- \textbf{фокальные элементы} $\mathcal{F}$.
+        \item \textbf{Доверие} ($\mathrm{Bel}$) и \textbf{правдоподобие} ($\mathrm{Pl}$):
+        \[
+          \mathrm{Bel}(A) = \sum_{\emptyset \neq B \subseteq A} m(B), \quad
+          \mathrm{Pl}(A) = \sum_{B \cap A \neq \emptyset} m(B).
+        \]
+        \item \textbf{Дисконтирование} ($\alpha \in [0,1]$~--- доля недоверия):
+        $m^\alpha(A) = (1-\alpha)m(A)$ ($A \neq \Theta$), \quad $m^\alpha(\Theta) = \alpha + (1-\alpha)m(\Theta)$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Пример ($\Theta = \{A, B, C\}$)}
+        Датчик 1 выдал 3 фокальных элемента:\\
+        $m(\{A\}) = 0{,}5$, \; $m(\{A,B\}) = 0{,}3$, \; $m(\{A,B,C\}) = 0{,}2$.\\[0.4em]
+        \textbf{Интервал уверенности для $\{A\}$:}
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item $\mathrm{Bel}(\{A\}) = m(\{A\}) = 0{,}5$ (прямо за $A$);
+          \item $\mathrm{Pl}(\{A\}) = 0{,}5 + 0{,}3 + 0{,}2 = 1{,}0$ (не противоречит $A$).
+        \end{itemize}
+        \vspace{0.3em}
+        \textbf{После дисконтирования ($\alpha = 0{,}2$):}\\
+        $m^\alpha(\{A\}) = 0{,}8\cdot 0{,}5 = 0{,}4$,\\
+        $m^\alpha(\{A,B\}) = 0{,}8\cdot 0{,}3 = 0{,}24$,\\
+        $m^\alpha(\Theta) = 0{,}2 + 0{,}8\cdot 0{,}2 = 0{,}36$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Математическая постановка (2/2): что необходимо рассчитать}
+  \scriptsize
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+  \begin{alertblock}{Постановка задачи}
+    \textbf{Дано:} фрейм $\Theta$, $n$ независимых источников с функциями масс $m_1,\dots,m_n$ и фокальными элементами $\mathcal{F}_i = \{A_{i,1},\dots,A_{i,q_i}\}$, коэффициент дисконтирования $\alpha$.\\
+    \textbf{Необходимо рассчитать:} ненормированные массы $m_{\mathrm{raw}}(C)$, коэффициент конфликта $K$, комбинированные распределения $m_{\mathrm{D}}$, $m_{\mathrm{D}}^\alpha$, $m_{\mathrm{Y}}$ и интервалы $[\mathrm{Bel}, \mathrm{Pl}]$.
+  \end{alertblock}
+  \vspace{-0.15em}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \[
+        m_{\mathrm{raw}}(C) = \sum_{A_{1,j_1} \cap \dots \cap A_{n,j_n} = C} \prod_{i=1}^{n} m_i(A_{i,j_i}), \quad K = m_{\mathrm{raw}}(\emptyset).
+      \]
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \textbf{Правило Демпстера ($K < 1$):} отбрасывает конфликт и нормирует на $(1-K)$:
+        $m_{\mathrm{D}}(C) = \frac{m_{\mathrm{raw}}(C)}{1-K}$ ($\emptyset \neq C \subseteq \Theta$), $m_{\mathrm{D}}(\emptyset)=0$.
+        \item \textbf{Правило Ягера:} переносит конфликт $K$ в полное незнание $\Theta$:
+        $m_{\mathrm{Y}}(C) = m_{\mathrm{raw}}(C)$ ($\emptyset \neq C \subset \Theta$), $m_{\mathrm{Y}}(\Theta) = m_{\mathrm{raw}}(\Theta) + K$, $m_{\mathrm{Y}}(\emptyset)=0$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Пример комбинирования ($n=2$)}
+        Источник 1: $\{A\}: 0{,}6,\; \{A,B\}: 0{,}4$;\\
+        Источник 2: $\{A\}: 0{,}5,\; \{B\}: 0{,}5$.
+        \begin{itemize}\setlength{\itemsep}{0.5pt}
+          \item $\{A\}\cap\{A\}=\{A\} \Rightarrow 0{,}30$;
+          \item $\{A\}\cap\{B\}=\emptyset \Rightarrow \mathbf{K = 0{,}30}$ (конфликт);
+          \item $\{A,B\}\cap\{A\}=\{A\} \Rightarrow 0{,}20$;
+          \item $\{A,B\}\cap\{B\}=\{B\} \Rightarrow 0{,}20$.
+        \end{itemize}
+        Итог: $m_{\mathrm{raw}}(\{A\})=0{,}50$, $m_{\mathrm{raw}}(\{B\})=0{,}20$, $K=0{,}30$.\\
+        По Демпстеру ($\div 0{,}70$): $m_{\mathrm{D}}(\{A\}) = 0{,}714$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\section{Как этого достичь: формулировка CSP}
+% =========================================================================
+\begin{frame}{Как рассчитать без перебора $q^n$: формулировка CSP}
+  \footnotesize
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+  Вместо перебора всех $q^n$ комбинаций формулируем поиск \textbf{только непустых пересечений} как задачу удовлетворения ограничений (CSP):
+  \begin{enumerate}\setlength{\itemsep}{1.5pt}
+    \item \textbf{Переменные выбора} $b_{i,j} \in \{0,1\}$ ($1$, если у $i$-го источника выбран $A_{i,j}$). У каждого источника выбирается \textbf{ровно один} элемент: $\sum_{j=1}^{q_i} b_{i,j} = 1$ ($i = 1,\dots,n$).
+    \item \textbf{Поддержка гипотезы $u \in \Theta$ источником $i$:} $s_{i,u} = \sum_{j : u \in A_{i,j}} b_{i,j} \in \{0,1\}$ ($1$~--- выбранный элемент содержит $u$, $0$~--- не содержит).
+    \item \textbf{Индикатор пересечения} $y_u = \bigwedge_{i=1}^{n} s_{i,u} \in \{0,1\}$ ($u$ есть у \emph{всех} $n$ источников) линеаризуется:
+    \[
+      y_u \le s_{i,u} \;\; (\forall i) \;\;(\text{хоть один против} \Rightarrow y_u=0), \quad
+      y_u \ge \sum_{i=1}^{n} s_{i,u} - (n - 1) \;\;(\text{все за} \Rightarrow y_u=1).
+    \]
+    \item \textbf{Запрет пустого пересечения:} $\sum_{u \in \Theta} y_u \ge 1$ (в пересечении должна выжить хотя бы одна гипотеза).
+  \end{enumerate}
+  \begin{block}{Конфликт $K$ вычисляется без перебора конфликтных комбинаций}
+    \centering $K = \max\!\left(0,\; 1 - \sum_{\emptyset \neq C \subseteq \Theta} m_{\mathrm{raw}}(C)\right).$
+  \end{block}
+\end{frame}
+
+\begin{frame}{Пример построения CSP-ограничений на 3 датчиках}
+  \footnotesize
+  Пусть $\Theta = \{A, B, C\}$ и заданы 3 датчика:
+  \texttt{sensor\_1}: $\{A\}, \{A,B\}, \{A,B,C\}$; \;
+  \texttt{sensor\_2}: $\{A\}, \{B\}, \{A,B\}$; \;
+  \texttt{sensor\_3}: $\{A\}, \{C\}, \{A,C\}, \{A,B,C\}$.
+  \vspace{0.3em}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{1. Ограничения единственности (для каждого датчика):}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item $b_{1,1} + b_{1,2} + b_{1,3} = 1$ \; (\texttt{sensor\_1});
+        \item $b_{2,1} + b_{2,2} + b_{2,3} = 1$ \; (\texttt{sensor\_2});
+        \item $b_{3,1} + b_{3,2} + b_{3,3} + b_{3,4} = 1$ \; (\texttt{sensor\_3}).
+      \end{itemize}
+      \vspace{0.3em}
+      \textbf{2. Поддержка гипотез (пример для $B$ и $C$):}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item $s_{1,B} = b_{1,2} + b_{1,3}$, \; $s_{2,B} = b_{2,2} + b_{2,3}$, \; $s_{3,B} = b_{3,4}$;
+        \item у \texttt{sensor\_2} гипотезы $C$ нет $\Rightarrow s_{2,C} = 0 \Rightarrow \mathbf{y_C = 0}$ сразу!
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{3. Как работает ограничение $y_A + y_B + y_C \ge 1$:}
+      \begin{block}{Допустимое решение (попадает в $m_{\mathrm{raw}}$)}
+        $b_{1,1}=1\;(\{A\}),\; b_{2,1}=1\;(\{A\}),\; b_{3,1}=1\;(\{A\})$:\\
+        $s_{1,A}=s_{2,A}=s_{3,A}=1 \Rightarrow y_A = 1$, $y_A+y_B+y_C = 1 \ge 1$.\\
+        Пересечение $C = \{A\}$, вес $p = 0{,}5\cdot 0{,}4\cdot 0{,}6 = 0{,}12$.
+      \end{block}
+      \begin{alertblock}{Конфликт (отсекается решателем)}
+        $b_{1,1}=1\;(\{A\}),\; b_{2,2}=1\;(\{B\})$:\\
+        $s_{2,A}=0 \Rightarrow y_A=0$; $s_{1,B}=0 \Rightarrow y_B=0$; $y_C=0$.\\
+        Сумма $y_A+y_B+y_C = 0 < 1$ $\Rightarrow$ \textbf{ветка запрещена ещё до выбора \texttt{sensor\_3}!}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\section{Иллюстративный пример}
+% =========================================================================
+\begin{frame}{Иллюстративный пример: диагностика неисправности узла}
+  \footnotesize
+  \textbf{Предметная задача:} диагностика неисправности технического узла из трёх блоков по показаниям $n = 3$ независимых датчиков (\texttt{reference\_input.json} и \texttt{reference\_input.csv}), коэффициент дисконтирования $\alpha = 0{,}2$, всего $3 \times 3 \times 4 = 36$ комбинаций.
+  \vspace{0.35em}
+  \begin{block}{Смысл гипотез фрейма $\Theta = \{A, B, C\}$ и их подмножеств}
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{$\{A\}$, $\{B\}$, $\{C\}$}~--- неисправен конкретный блок $A$, блок $B$ или блок $C$ соответственно;
+      \item \textbf{$\{A, B\}$}~--- неисправен блок $A$ или $B$ (датчик не различает их между собой); аналогично \textbf{$\{A, C\}$};
+      \item \textbf{$\{A, B, C\} = \Theta$}~--- неисправно \emph{что-то} из трёх блоков (датчик не даёт уточнения, полное незнание).
+    \end{itemize}
+  \end{block}
+  \vspace{0.25em}
+  \begin{table}
+    \centering
+    \begin{tabular}{lcccccc}
+      \toprule
+      \textbf{Источник} & $\{A\}$ & $\{B\}$ & $\{C\}$ & $\{A,B\}$ & $\{A,C\}$ & $\{A,B,C\}$ \\
+      \midrule
+      \texttt{sensor\_1} & $0{,}5$ & --- & --- & $0{,}3$ & --- & $0{,}2$ \\
+      \texttt{sensor\_2} & $0{,}4$ & $0{,}3$ & --- & $0{,}3$ & --- & --- \\
+      \texttt{sensor\_3} & $0{,}6$ & --- & $0{,}1$ & --- & $0{,}2$ & $0{,}1$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% =========================================================================
+\section{Псевдокод алгоритмов}
+% =========================================================================
+\begin{frame}{Псевдокод алгоритма 1: \texttt{CombineDempsterCPSAT}}
+  \begin{block}{Алгоритм \texttt{CombineDempsterCPSAT} (\texttt{OrToolsCPEngine})}
+    \footnotesize
+    \textbf{Вход:} фрейм $\Theta$, функции масс $m_1,\dots,m_n$, правило $\mathrm{rule} \in \{\text{dempster}, \text{yager}\}$.\\
+    \textbf{Выход:} комбинированная функция масс $m^*$ и коэффициент конфликта $K$.
+    \begin{enumerate}\setlength{\itemsep}{2pt}
+      \item Создать модель CP-SAT $\mathcal{M}$; инициализировать $m_{\mathrm{raw}} \leftarrow \emptyset$, $S_{\mathrm{ok}} \leftarrow 0$.
+      \item \textbf{for} $i \leftarrow 1$ \textbf{to} $n$: создать $b_{i,j} \in \{0,1\}$ для $A_{i,j} \in \mathcal{F}_i$; добавить $\mathrm{AddExactlyOne}(b_{i,1},\dots,b_{i,q_i})$.
+      \item $U_{\mathrm{feas}} \leftarrow \{u \in \Theta \mid \forall i\; \exists A_{i,j} \in \mathcal{F}_i : u \in A_{i,j}\}$; \textbf{if} $U_{\mathrm{feas}} = \emptyset$ \textbf{return} $\mathrm{Finalize}(\emptyset, K=1, \mathrm{rule}, \Theta)$.
+      \item \textbf{for} $u \in U_{\mathrm{feas}}$: создать $y_u \in \{0,1\}$, задать $s_{i,u} = \sum_{j: u \in A_{i,j}} b_{i,j}$; добавить $y_u \le s_{i,u}$ ($\forall i$) и $y_u \ge \sum_{i=1}^{n} s_{i,u} - (n-1)$.
+      \item Добавить ограничение непустоты $\sum_{u \in U_{\mathrm{feas}}} y_u \ge 1$.
+      \item Перечислить все решения $\mathcal{M}$ через callback: для каждого решения найти $j_i^*$ ($b_{i,j_i^*}=1$), $C = \{u \mid y_u=1\}$, $p = \prod_{i=1}^{n} m_i(A_{i,j_i^*})$; обновить $m_{\mathrm{raw}}[C] \mathrel{+}= p$, $S_{\mathrm{ok}} \mathrel{+}= p$.
+      \item $K \leftarrow \max(0,\, 1 - S_{\mathrm{ok}})$; \textbf{return} $\mathrm{Finalize}(m_{\mathrm{raw}}, K, \mathrm{rule}, \Theta)$.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Псевдокод алгоритма 2: \texttt{CombineDempsterBitmaskCP}}
+  \begin{block}{Алгоритм \texttt{CombineDempsterBitmaskCP} (\texttt{BitmaskCPEngine})}
+    \footnotesize
+    \textbf{Вход:} фрейм $\Theta = \{u_1,\dots,u_M\}$, функции масс $m_1,\dots,m_n$, правило $\mathrm{rule}$. \quad \textbf{Обозначения:} $\land$~--- побитовое «И» (\texttt{\&}), $\lor$~--- побитовое «ИЛИ» (\texttt{|}).\\
+    \textbf{Выход:} комбинированная функция масс $m^*$ и коэффициент конфликта $K$.
+    \begin{enumerate}\setlength{\itemsep}{2pt}
+      \item Закодировать каждый $A_{i,j}$ в битовую маску $\mu_{i,j} = \sum_{u_k \in A_{i,j}} 2^{k-1}$; $G \leftarrow 2^M - 1$.
+      \item \textbf{for} $i \leftarrow 1$ \textbf{to} $n$: $G \leftarrow G \land \left(\bigvee_{j=1}^{q_i} \mu_{i,j}\right)$; \textbf{if} $G = 0$ \textbf{return} $\mathrm{Finalize}(\emptyset, K=1, \mathrm{rule}, \Theta)$.
+      \item Сузить домены: $\mathcal{D}_i \leftarrow \{(\mu_{i,j} \land G,\, m_i(A_{i,j})) \mid (\mu_{i,j} \land G) \neq 0\}$ ($i=1,\dots,n$).
+      \item Отсортировать $\{\mathcal{D}_1,\dots,\mathcal{D}_n\}$ по возрастанию $(|\mathcal{D}_i|,\, \text{ср. число единиц})$ (\emph{fail-first}).
+      \item Построить суффиксные границы: $S_{n+1} \leftarrow G$; \textbf{for} $i \leftarrow n$ \textbf{downto} $1$: $S_i \leftarrow S_{i+1} \land \left(\bigvee_{(\mu,\cdot)\in\mathcal{D}_i} \mu\right)$.
+      \item Вызвать $\mathrm{DFS}(1, G, 1)$: \textbf{if} $d = n+1$ \textbf{then} $m_{\mathrm{raw}}[\mathrm{cur}] \mathrel{+}= \mathrm{prod}$; \textbf{else for} $(\mu, v) \in \mathcal{D}_d$: $\mathrm{nxt} \leftarrow \mathrm{cur} \land \mu$; \textbf{if} $(\mathrm{nxt} \land S_{d+1}) \neq 0$ \textbf{then} $\mathrm{DFS}(d+1, \mathrm{nxt}, \mathrm{prod}\cdot v)$.
+      \item Декодировать ключи $m_{\mathrm{raw}}$ из масок; $K \leftarrow \max(0,\, 1 - \sum m_{\mathrm{raw}})$; \textbf{return} $\mathrm{Finalize}(m_{\mathrm{raw}}, K, \mathrm{rule}, \Theta)$.
+    \end{enumerate}
+  \end{block}
+  \footnotesize Единичная побитовая проверка~--- $O(1)$ при $|\Theta| \le w$ ($w=64$); построение $G$ и $S_d$~--- $O(\sum_{i=1}^n q_i)$.
+\end{frame}
+
+% =========================================================================
+\section{Пошаговое выполнение на иллюстративных данных}
+% =========================================================================
+\begin{frame}{Пошаговое выполнение (1/2): кодировка и первый выигрыш}
+  \scriptsize
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+  \textbf{Обозначения:} $\land$ (\texttt{\&})~--- побитовое «И» (пересечение множеств); $\lor$ (\texttt{|})~--- побитовое «ИЛИ» (объединение).
+  \vspace{0.2em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Шаг 1. Битовая кодировка $\Theta = \{A, B, C\}$:}
+      $A \mapsto 001_2=1$, $B \mapsto 010_2=2$, $C \mapsto 100_2=4$.
+      \begin{center}
+      \setlength{\tabcolsep}{3.5pt}
+      \begin{tabular}{ccc|ccc}
+        \toprule
+        Мн-во & Биты & Код & Мн-во & Биты & Код \\
+        \midrule
+        $\{A\}$ & $001_2$ & $1$ & $\{A,B\}$ & $011_2$ & $3$ \\
+        $\{B\}$ & $010_2$ & $2$ & $\{A,C\}$ & $101_2$ & $5$ \\
+        $\{C\}$ & $100_2$ & $4$ & $\{A,B,C\}$ & $111_2$ & $7$ \\
+        \bottomrule
+      \end{tabular}
+      \end{center}
+      \textbf{Датчики и объединения $U_i = \bigvee_j \mu_{i,j}$:}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \texttt{s1}: $(1,0{,}5),(3,0{,}3),(7,0{,}2) \Rightarrow U_1 = 111_2$;
+        \item \texttt{s2}: $(1,0{,}4),(2,0{,}3),(3,0{,}3) \Rightarrow U_2 = 011_2$;
+        \item \texttt{s3}: $(1,0{,}6),(4,0{,}1),(5,0{,}2),(7,0{,}1) \Rightarrow U_3 = 111_2$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{Шаг 2. Глобальная граница $G$ и сужение доменов:}
+      \[
+        G = U_1 \land U_2 \land U_3 = 111_2 \land 011_2 \land 111_2 = \mathbf{011_2}\;(\{A, B\}).
+      \]
+      Бит $C$ ($100_2$) обнулился, т.~к. у \texttt{sensor\_2} её нет. Проецируем \texttt{sensor\_3} на $G$ ($\mu \land 011_2$):
+      \begin{itemize}\setlength{\itemsep}{0.5pt}
+        \item $\{C\}$ ($100_2$): $100_2 \land 011_2 = \mathbf{0}$ $\Rightarrow$ \textbf{удалён!}
+        \item $\{A\}$ ($001_2$) $\mapsto 001_2$ ($0{,}6$); \; $\{A,C\}$ ($101_2$) $\mapsto 001_2$ ($0{,}2$);
+        \item $\{A,B,C\}$ ($111_2$) $\mapsto 011_2$ ($0{,}1$).
+      \end{itemize}
+      \begin{alertblock}{Выигрыш №~1 (на шаге 2, ещё до начала поиска)}
+        Удаление $\{C\}$ сразу сокращает пространство поиска с $3 \times 3 \times 4 = \mathbf{36}$ до $3 \times 3 \times 3 = \mathbf{27}$ комбинаций ($-25\%$), а операции над \texttt{frozenset} заменены на целочисленное $\land$.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Пошаговое выполнение (2/2): шаги 3--4, второй выигрыш и итоги}
+  \scriptsize
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Шаг 3. Поиск DFS с суффиксными границами $S_{d+1}$:}
+      Суффиксные маски показывают биты, способные выжить на оставшихся датчиках ($S_3 = 011_2$, $S_2 = 011_2$).\\[0.25em]
+      \textbf{Пример отсечения ветки:}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \texttt{sensor\_1} выбрал $\{A\}$ ($001_2$), \texttt{sensor\_2} выбрал $\{B\}$ ($010_2$);
+        \item $\mathrm{nxt} = 001_2 \land 010_2 = \mathbf{0} \Rightarrow (\mathrm{nxt} \land S_3) = 0$;
+        \item ветка \textbf{обрубается сразу}, без перебора 3 элементов \texttt{sensor\_3}!
+      \end{itemize}
+      \begin{alertblock}{Выигрыш №~2 (на шаге 3, в ходе DFS)}
+        Все конфликтные ветки отсекаются на самой ранней глубине $d$, где $\mathrm{nxt} \land S_{d+1} = 0$. На примере отсекается ещё часть из 27 комбинаций, а при $n=12$ из $531\,441$ перебирается лишь узкое поддерево из $8$ непустых решений!
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Выжившие непустые пересечения ($m_{\mathrm{raw}}$):}
+      \begin{align*}
+        m_{\mathrm{raw}}(\{A\}) &= (0{,}5+0{,}3+0{,}2)(0{,}4+0{,}3)(0{,}6+0{,}2) \\
+        &\quad + 0{,}5\cdot 0{,}7\cdot 0{,}1 + 0{,}5\cdot 0{,}4\cdot 0{,}1 = \mathbf{0{,}615},\\
+        m_{\mathrm{raw}}(\{B\}) &= (0{,}3+0{,}2)\cdot 0{,}3\cdot 0{,}1 = \mathbf{0{,}015},\\
+        m_{\mathrm{raw}}(\{A,B\}) &= (0{,}3+0{,}2)\cdot 0{,}3\cdot 0{,}1 = \mathbf{0{,}015}.
+      \end{align*}
+      \textbf{Шаг 4. Конфликт и финализация:}\\
+      $S_{\mathrm{ok}} = 0{,}645 \Rightarrow K = 1 - 0{,}645 = \mathbf{0{,}355}$.
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \textbf{Демпстер} ($\div 0{,}645$): $m_{\mathrm{D}}(\{A\}) = 0{,}9535$, $m_{\mathrm{D}}(\{B\}) = m_{\mathrm{D}}(\{A,B\}) = 0{,}0233$; $[\mathrm{Bel}(A),\mathrm{Pl}(A)] = [0{,}9535;\,0{,}9767]$.
+        \item \textbf{Дисконт. ($\alpha=0{,}2$) + Демпстер:} $K = 0{,}2547$, $m_{\mathrm{D}}^{\alpha}(\{A\}) = 0{,}8235$.
+        \item \textbf{Ягер:} $m_{\mathrm{Y}}(\{A\}) = 0{,}615$, $m_{\mathrm{Y}}(\Theta) = 0{,}355$.
+      \end{itemize}
+      Погрешность \texttt{cp\_sat} и \texttt{cp\_bitmask}: $< 10^{-16}$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\section{Презентация работы программы и результаты}
+% =========================================================================
+\begin{frame}[fragile]{Архитектура программы и запуск (\texttt{DS-Benchmark} + \texttt{demo\_cp.py})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \textbf{Реализованные модули (Python 3.10+):}
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \texttt{src/core/cp\_dempster\_core.py}~--- ядра \texttt{OrToolsCPEngine} и \texttt{BitmaskCPEngine}.
+        \item \texttt{src/adapters/cp\_sat\_adapter.py}, \texttt{cp\_bitmask\_adapter.py}~--- stateless-адаптеры от \texttt{BaseDempsterShaferAdapter}.
+        \item \texttt{src/adapters/factory.py}~--- регистрация \texttt{cp\_sat}, \texttt{cp\_bitmask}.
+        \item \texttt{demo\_cp.py}~--- CLI с импортом JSON/CSV переменного объёма и автосверкой эталона.
+        \item \texttt{tests/test\_cp\_adapters\_dass.py}~--- 4 юнит-теста (\texttt{OK}, 0,016~с).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \textbf{\footnotesize Команды развёртывания и проверки:}
+\begin{lstlisting}[language=bash]
+pip install -r requirements.txt
+pip install ortools
+
+# Иллюстративный пример (JSON и CSV)
+python demo_cp.py
+python demo_cp.py --input examples/cp_demo/reference_input.csv
+
+# Произвольный входной файл
+python demo_cp.py --input data.csv --no-reference
+
+# Юнит-тесты и полный прогон DS-Benchmark
+python -m unittest tests/test_cp_adapters_dass.py -v
+python scripts/run_benchmark.py --adapters our cp_sat cp_bitmask
+\end{lstlisting}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Результаты на официальном \texttt{DS-Benchmark} (32 теста)}
+  \begin{center}
+    \includegraphics[width=0.92\linewidth,height=0.52\textheight,keepaspectratio]{images/ds_benchmark_comparison.png}
+  \end{center}
+  \vspace{-0.4em}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Точность:} шаг 2 (Демпстер)~--- \textbf{100\% (547/547)}; шаг 3~--- $\le 9\cdot 10^{-10}$; шаг 4 (Ягер, 70,68\%)~--- расхождение из-за неассоциативности попарного (\texttt{DSha}) vs $n$-арного (CP) правила при $n \ge 3$.
+    \item \textbf{Скорость:} на шаге 1 ($\mathrm{Bel}/\mathrm{Pl}$) CP-адаптеры быстрее \texttt{DSha} на \textbf{9,5\%}; на шагах 2--4 \texttt{cp\_bitmask} быстрее \texttt{cp\_sat} в \textbf{2,73$\times$--3,46$\times$} (в 2,62$\times$ по полному времени), на \texttt{xlarge\_001}~--- разница с \texttt{DSha} всего 3,5\%.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Масштабирование ($n = 6\dots 14$) и выводы}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/cp_scaling_charts.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \footnotesize
+      \textbf{Основные выводы:}
+      \begin{enumerate}\setlength{\itemsep}{2pt}
+        \item \textbf{Внедрение выполнено:} два drop-in CP-адаптера интегрированы в \texttt{DS-Benchmark} со 100\% точностью по Демпстеру и строгой обработкой $K=1$.
+        \item \textbf{Разреженные данные ($n \ge 8\dots 14$):} при $n=12$ ($531\,441$ комбинаций) \texttt{CP-SAT} быстрее перебора в \textbf{1879$\times$} (3,44~мс), \texttt{Bitmask CP}~--- свыше \textbf{13\,600$\times$} (0,48~мс).
+        \item \textbf{Граница применимости:} при $n=2$ (тяжёлые тесты \texttt{DS-Benchmark}) и плотных множествах накладные расходы \texttt{CP-SAT} не окупаются, тогда как \texttt{cp\_bitmask} снимает их и остаётся конкурентоспособным с \texttt{DSha}.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% Слайд 16: Спасибо за внимание
+% =========================================================================
+\begin{frame}[plain]
+  \vfill
+  \begin{center}
+    \begin{beamercolorbox}[sep=14pt,center,rounded=true,shadow=true]{titlelike}
+      \LARGE\textbf{Спасибо за внимание!}
+    \end{beamercolorbox}
+    \vspace{1.2em}
+    {\large Готов ответить на ваши вопросы}\\[1.4em]
+    {\small Разбежкин Артём Вадимович, гр.~5140903/50401}\\
+    {\small\texttt{razbezhkin.av@spbstu.ru}}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}

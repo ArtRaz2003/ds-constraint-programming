@@ -1,0 +1,407 @@
+%%%% Отчёт по практической работе № 1.6 в шаблоне SPbPU-BCI (IMRAD) %%%%
+\renewcommand{\chapterEnTitle}{Integrating Constraint Programming into Dempster-Shafer Theory Frameworks}
+\renewcommand{\chapterRuTitle}{Внедрение Constraint Programming в фреймворки теории Демпстера~--- Шейфера}
+\setcounter{mychapternumber}{1}
+\hyphenation{Combine-Dempster-CPSAT Combine-Dempster-BitmaskCP Or-Tools-CP-Engine Bitmask-CP-Engine DS-Benchmark}
+
+\input{template_settings/ch_epigraph}
+
+\begin{abstr}
+	Artem Razbezhkin, Master's Student, Peter the Great St.~Petersburg Polytechnic University, St.~Petersburg, Russia, %
+	\mailtoMLABSEDauthor{razbezhkin.av@spbstu.ru}{Practical Work 1.6}{razbezhkin.av@spbstu.ru}.
+	\par
+	{\normalfont \abstractnameENG.} This report investigates the integration of Constraint Programming (CP) into Dempster-Shafer evidence theory frameworks based on the \emph{constrain-and-generate} paradigm. Two drop-in CP adapters ({\normalfont\texttt{cp\_sat}} powered by Google OR-Tools CP-SAT and {\normalfont\texttt{cp\_bitmask}} using finite-set bitmask constraint propagation) are implemented and integrated into the open {\normalfont\texttt{DS-Benchmark}} suite. Experimental evaluation on 32 {\normalfont\texttt{DS-Benchmark}} test cases and $n$-source scaling experiments ($n = 6\dots 14$) demonstrate 100\% numerical agreement on Dempster's rule, up to $1879\times$ speedup for CP-SAT (and over $13\,600\times$ for Bitmask CP) over naive enumeration at $n=12$, and clearly delineate the overhead boundary of general-purpose CP solvers on two-source instances.
+	\par
+	{\normalfont \keywordsENG.} Dempster-Shafer theory, Constraint Programming, OR-Tools CP-SAT, bitmask propagation, DS-Benchmark, evidence combination.
+
+	\delnewpagebeforech
+
+	{\normalsize\chapter*{\chapterRuTitle}}
+
+	Артём Вадимович Разбежкин, магистрант, Санкт-Петербургский политехнический университет Петра Великого (СПбПУ), Санкт-Петербург, Россия, \mailtoMLABSEDauthor{razbezhkin.av@spbstu.ru}{Practical Work 1.6}{razbezhkin.av@spbstu.ru}.
+	\par
+	{\normalfont \abstractname.} В работе исследуется внедрение парадигмы программирования в ограничениях (Constraint Programming, CP) в программные фреймворки теории Демпстера~--- Шейфера. Разработаны и интегрированы в открытый бенчмарк {\normalfont\texttt{DS-Benchmark}} два совместимых адаптера: {\normalfont\texttt{cp\_sat}} на базе решателя Google OR-Tools CP-SAT и {\normalfont\texttt{cp\_bitmask}} на основе распространения ограничений по битовым маскам. Проведены замеры точности и быстродействия на 32 тестах {\normalfont\texttt{DS-Benchmark}} и на задаче масштабирования числа источников ($n = 6\dots 14$). Подтверждено 100\% совпадение по правилу Демпстера, получено ускорение до $1879\times$ для CP-SAT (и свыше $13\,600\times$ для Bitmask CP) относительно перебора при $n=12$ и определены границы применимости CP-подхода.
+	\par
+	{\normalfont \keywords.} Теория Демпстера~--- Шейфера, программирование в ограничениях, OR-Tools CP-SAT, битовые маски, DS-Benchmark, комбинирование свидетельств.
+\end{abstr}
+
+\begin{refsection}[my_folder/my_biblio.bib]
+\newrefcontext[labelprefix=\thechapter.]
+
+% =========================================================================
+\section*{Введение} \label{sec:intro}
+\addcontentsline{toc}{section}{Введение}
+% =========================================================================
+
+Теория Демпстера~--- Шейфера (ТДШ) представляет собой математический аппарат рассуждений в условиях неопределённости и неполноты информации, обобщающий классическую теорию вероятностей за счёт назначения масс свидетельств произвольным подмножествам гипотез~\cite{Dempster1967,Shafer1976,Utkin2007}. Ключевой вычислительной операцией ТДШ является комбинирование независимых источников свидетельств по правилу Демпстера или модифицированным правилам (в частности, правилу Ягера~\cite{Yager1987}).
+
+В работе П.~Орпонена~\cite{Orponen1990} доказано, что вычисление комбинированной массы по правилу Демпстера является \#P-полной задачей: при объединении $n$ источников, каждый из которых содержит $q_i$ фокальных элементов, наивная схема \emph{generate-and-test} вынуждена перебирать $\prod_{i=1}^{n} q_i$ комбинаций. В статье А.~Калцунидиса и И.~Карали~\cite{Kaltsounidis2020} предложено применять программирование в ограничениях (Constraint Programming, CP) в парадигме \emph{constrain-and-generate}, отсекая комбинации с пустым пересечением до этапа генерации решений. При этом авторы~\cite{Kaltsounidis2020} реализовали прототип в среде ECLiPSe Prolog и отметили открытую проблему накладных расходов универсального решателя на плотных множествах.
+
+С другой стороны, в работе В.~А.~Пархоменко, Ф.~А.~Новикова и Е.~С.~Плеханова~\cite{Parkhomenko2026} создана открытая программная реализация \texttt{DSha} и воспроизводимый бенчмарк \texttt{DS-Benchmark}~\cite{DSBenchmarkRepo}, где с помощью построчного профилирования показано, что главным узким местом существующих Python-библиотек являются операции над множествами (\texttt{set}/\texttt{frozenset}).
+
+\textbf{Цель практической работы №~1.6} --- спроектировать, реализовать и интегрировать в \texttt{DS-Benchmark} два CP-движка комбинирования свидетельств (универсальный \texttt{cp\_sat} на базе Google OR-Tools~\cite{Perron2024} и специализированный \texttt{cp\_bitmask} на битовых масках), верифицировать их точность на эталонных данных и экспериментально определить границы применимости CP-подхода.
+
+% =========================================================================
+\section{Математическая постановка проблемы} \label{sec:math}
+% =========================================================================
+
+Пусть $\Theta = \{u_1, u_2, \dots, u_M\}$ --- конечный \emph{фрейм различения} (множество попарно несовместных элементарных гипотез), $|\Theta| = M$.
+
+\subsection{Базовые функции теории Демпстера~--- Шейфера}
+
+\emph{Базовым распределением вероятностей} (Basic Probability Assignment, BPA / BBA) называется отображение $m : 2^{\Theta} \to [0, 1]$, удовлетворяющее условиям~\cite{Shafer1976}:
+\begin{equation} \label{eq:bpa}
+	m(\emptyset) = 0, \qquad \sum_{A \subseteq \Theta} m(A) = 1.
+\end{equation}
+Подмножества $A \subseteq \Theta$ с $m(A) > 0$ называются \emph{фокальными элементами}; обозначим их семейство через $\mathcal{F} = \{A \subseteq \Theta \mid m(A) > 0\}$, $q = |\mathcal{F}|$.
+
+Для любого события $A \subseteq \Theta$ меры \emph{доверия} ($\mathrm{Bel}$) и \emph{правдоподобия} ($\mathrm{Pl}$) задаются формулами:
+\begin{equation} \label{eq:bel_pl}
+	\mathrm{Bel}(A) = \sum_{\emptyset \neq B \subseteq A} m(B), \qquad
+	\mathrm{Pl}(A) = \sum_{B \cap A \neq \emptyset} m(B),
+\end{equation}
+причём всегда выполняется неравенство $0 \le \mathrm{Bel}(A) \le \mathrm{Pl}(A) \le 1$.
+
+Для учёта ненадёжности источника с коэффициентом дисконтирования $\alpha \in [0, 1]$ применяется операция \emph{дисконтирования Шейфера}~\cite{Shafer1976}:
+\begin{equation} \label{eq:discount}
+	m^{\alpha}(A) =
+	\begin{cases}
+		(1 - \alpha)\, m(A), & A \neq \Theta, \\
+		\alpha + (1 - \alpha)\, m(\Theta), & A = \Theta.
+	\end{cases}
+\end{equation}
+
+Пусть заданы $n$ независимых источников с функциями масс $m_1, \dots, m_n$ и семействами фокальных элементов $\mathcal{F}_i = \{A_{i,1}, \dots, A_{i,q_i}\}$. Обозначим через $m_{\mathrm{raw}}(C)$ ненормированную комбинированную массу подмножества $C \subseteq \Theta$:
+\begin{equation} \label{eq:mraw}
+	m_{\mathrm{raw}}(C) = \sum_{\substack{(A_{1,j_1}, \dots, A_{n,j_n}) \in \mathcal{F}_1 \times \dots \times \mathcal{F}_n \\ A_{1,j_1} \cap \dots \cap A_{n,j_n} = C}} \prod_{i=1}^{n} m_i(A_{i,j_i}).
+\end{equation}
+Тогда \emph{коэффициент конфликта} $K = m_{\mathrm{raw}}(\emptyset)$ равен суммарной массе всех комбинаций с пустым пересечением.
+
+При $K < 1$ \emph{правило комбинирования Демпстера} для каждого непустого $C \subseteq \Theta$ имеет вид:
+\begin{equation} \label{eq:dempster}
+	m_{\mathrm{D}}(C) = \frac{m_{\mathrm{raw}}(C)}{1 - K} \quad (\emptyset \neq C \subseteq \Theta), \qquad m_{\mathrm{D}}(\emptyset) = 0.
+\end{equation}
+В \emph{правиле Ягера}~\cite{Yager1987} нормировка на $(1 - K)$ не производится, а конфликтная масса $K$ переносится на весь фрейм $\Theta$:
+\begin{equation} \label{eq:yager}
+	m_{\mathrm{Y}}(C) = m_{\mathrm{raw}}(C) \quad (\emptyset \neq C \subset \Theta), \qquad
+	m_{\mathrm{Y}}(\Theta) = m_{\mathrm{raw}}(\Theta) + K, \qquad
+	m_{\mathrm{Y}}(\emptyset) = 0.
+\end{equation}
+
+\subsection{Формулировка задачи удовлетворения ограничений (CSP)}
+
+Чтобы избежать экспоненциального перебора конфликтных комбинаций в~\eqref{eq:dempster} и~\eqref{eq:yager}, сформулируем поиск непустых пересечений как задачу удовлетворения ограничений (CSP)~\cite{Kaltsounidis2020}:
+\begin{itemize}
+	\item вводим булевы переменные выбора $b_{i,j} \in \{0, 1\}$ ($i = 1,\dots,n$; $j = 1,\dots,q_i$), где $b_{i,j} = 1$ означает выбор $j$-го фокального элемента у $i$-го источника;
+	\item для каждого источника накладываем ограничение единственности выбора:
+	\begin{equation} \label{eq:csp_exactly_one}
+		\sum_{j=1}^{q_i} b_{i,j} = 1, \qquad i = 1, \dots, n;
+	\end{equation}
+	\item для каждой гипотезы $u \in \Theta$ вводим индикатор принадлежности пересечению $y_u \in \{0, 1\}$ и величину поддержки $s_{i,u} = \sum_{j : u \in A_{i,j}} b_{i,j} \in \{0, 1\}$; логическая конъюнкция $y_u = \bigwedge_{i=1}^{n} s_{i,u}$ линеаризуется системой неравенств:
+	\begin{equation} \label{eq:csp_and}
+		y_u \le s_{i,u} \; (\forall i = 1,\dots,n), \qquad y_u \ge \sum_{i=1}^{n} s_{i,u} - (n - 1);
+	\end{equation}
+	\item накладываем ключевое ограничение непустоты пересечения:
+	\begin{equation} \label{eq:csp_nonempty}
+		\sum_{u \in \Theta} y_u \ge 1.
+	\end{equation}
+\end{itemize}
+
+Решатель перечисляет \emph{только} допустимые решения системы~\eqref{eq:csp_exactly_one}--\eqref{eq:csp_nonempty}, накапливая ненормированные массы $m_{\mathrm{raw}}(C)$. Коэффициент конфликта при этом вычисляется без перебора конфликтных ветвей:
+\begin{equation} \label{eq:conflict_complement}
+	K = \max\!\left(0,\; 1 - \sum_{\emptyset \neq C \subseteq \Theta} m_{\mathrm{raw}}(C)\right).
+\end{equation}
+
+% =========================================================================
+\section{Методы и алгоритмы} \label{sec:methods}
+% =========================================================================
+
+В рамках интеграции в \texttt{DS-Benchmark} реализованы два stateless-адаптера, унаследованных от \texttt{BaseDempsterShaferAdapter} и зарегистрированных в фабрике \texttt{src/adapters/factory.py}:
+\begin{enumerate}
+	\item \texttt{CpSatAdapter} (\texttt{cp\_sat}) --- вызывает ядро \texttt{OrToolsCPEngine}, формулирующее модель~\eqref{eq:csp_exactly_one}--\eqref{eq:csp_nonempty} в решателе Google OR-Tools CP-SAT~\cite{Perron2024} с перечислением всех решений через callback.
+	\item \texttt{CpBitmaskAdapter} (\texttt{cp\_bitmask}) --- вызывает ядро \texttt{BitmaskCPEngine} на чистом Python, кодирующее подмножества $\Theta$ целыми битовыми масками. Единичная проверка пересечения через побитовое <<И>> выполняется за $O(1)$ при $|\Theta| \le w$ (разрядность машинного слова, например $w = 64$; в общем случае $O(\lceil |\Theta|/w \rceil)$), а предварительное вычисление глобальной границы $G = \bigwedge_{i=1}^{n} \bigvee_{j=1}^{q_i} \mathrm{mask}(A_{i,j})$ и суффиксных границ $S_d$ требует $O\!\left(\sum_{i=1}^{n} q_i\right)$ побитовых операций (с последующей сортировкой доменов по эвристике \emph{fail-first}).
+\end{enumerate}
+
+Псевдокод обоих алгоритмов представлен на рисунках~\ref{alg:cpsat} и~\ref{alg:bitmask}.
+
+\begin{algorithm}[htbp]
+	\SetKwFunction{algoCPSAT}{CombineDempsterCPSAT}
+	\SetKwProg{myalg}{Algorithm}{}{}
+	\nonl\myalg{\algoCPSAT}{
+		\KwInput{Фрейм $\Theta$, функции масс $m_1, \dots, m_n$, правило $\mathrm{rule} \in \{\text{dempster}, \text{yager}\}$}
+		\KwOutput{Комбинированная функция масс $m^*$ и коэффициент конфликта $K$}
+		Создать модель CP-SAT $\mathcal{M}$; инициализировать $m_{\mathrm{raw}} \leftarrow \emptyset$, $S_{\mathrm{ok}} \leftarrow 0$\;
+		\For{$i \leftarrow 1$ \KwTo $n$}{
+			Создать булевы переменные $b_{i,j} \in \{0,1\}$ для всех $A_{i,j} \in \mathcal{F}_i$\;
+			Добавить в $\mathcal{M}$ ограничение $\mathrm{AddExactlyOne}(b_{i,1}, \dots, b_{i,q_i})$\;
+		}
+		$U_{\mathrm{feas}} \leftarrow \{u \in \Theta \mid \forall i \in \{1,\dots,n\}\; \exists A_{i,j} \in \mathcal{F}_i : u \in A_{i,j}\}$\;
+		\If{$U_{\mathrm{feas}} = \emptyset$}{
+			\Return $\mathrm{Finalize}(\emptyset, K = 1, \mathrm{rule}, \Theta)$\;
+		}
+		\For{$\forall u \in U_{\mathrm{feas}}$}{
+			Создать переменную $y_u \in \{0,1\}$; задать $s_{i,u} = \sum_{j : u \in A_{i,j}} b_{i,j}$\;
+			Добавить ограничения $y_u \le s_{i,u}$ ($\forall i$) и $y_u \ge \sum_{i=1}^{n} s_{i,u} - (n - 1)$\;
+		}
+		Добавить ограничение непустоты $\sum_{u \in U_{\mathrm{feas}}} y_u \ge 1$\;
+		Запустить перечисление всех решений $\mathcal{M}$: для каждого решения определить $j_i^*$ (единственный индекс с $b_{i,j_i^*} = 1$), $C = \{u \mid y_u = 1\}$, $p = \prod_{i=1}^{n} m_i(A_{i,j_i^*})$, обновить $m_{\mathrm{raw}}[C] \mathrel{+}= p$ и $S_{\mathrm{ok}} \mathrel{+}= p$\;
+		$K \leftarrow \max(0,\, 1 - S_{\mathrm{ok}})$\;
+		\Return $\mathrm{Finalize}(m_{\mathrm{raw}}, K, \mathrm{rule}, \Theta)$\;
+	}
+	\caption{Псевдокод алгоритма комбинирования на базе OR-Tools CP-SAT (\texttt{OrToolsCPEngine})}
+	\label{alg:cpsat}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+	\begin{SingleSpace}
+	\small
+	\SetKwFunction{algoBitmask}{CombineDempsterBitmaskCP}
+	\SetKwFunction{procDFS}{DFS}
+	\SetKwProg{myalg}{Algorithm}{}{}
+	\SetKwProg{myproc}{Procedure}{}{}
+	\nonl\myalg{\algoBitmask}{
+		\KwInput{$\Theta = \{u_1,\dots,u_M\}$, $m_1, \dots, m_n$, $\mathrm{rule}$; $\land$~--- побитовое «И» (\texttt{\&}), $\lor$~--- побитовое «ИЛИ» (\texttt{|})}
+		\KwOutput{Комбинированная функция масс $m^*$ и коэффициент конфликта $K$}
+		Построить кортеж $\mathrm{ord} \leftarrow (u_1,\dots,u_M)$ и словарь $\mathrm{idx}[u_k] \leftarrow k - 1$ ($k = 1,\dots,M$)\;
+		Закодировать домены в списки пар $(\text{int}, \text{float})$: $\mathcal{E}_i \leftarrow [\,(\sum_{u \in A_{i,j}} 2^{\mathrm{idx}[u]},\, m_i(A_{i,j})) \mid A_{i,j} \in \mathcal{F}_i\,]$\;
+		$G \leftarrow 2^M - 1$\;
+		\For{$i \leftarrow 1$ \KwTo $n$}{
+			$U_i \leftarrow \bigvee_{(\mu,\cdot) \in \mathcal{E}_i} \mu$; \quad $G \leftarrow G \land U_i$\;
+		}
+		\If{$G = 0$}{\Return $\mathrm{Finalize}(\emptyset, K = 1, \mathrm{rule}, \Theta)$\;}
+		Сузить домены: $\mathcal{D}_i \leftarrow [\,(\mu \land G,\, v) \mid (\mu, v) \in \mathcal{E}_i,\; (\mu \land G) \neq 0\,]$ ($i = 1,\dots,n$)\;
+		Отсортировать $[\mathcal{D}_1,\dots,\mathcal{D}_n]$ по $(|\mathcal{D}_i|,\, \text{ср. число единиц в масках})$ (\emph{fail-first})\;
+		Инициализировать массив суффиксных границ $S[1..n+1]$: $S_{n+1} \leftarrow G$\;
+		\For{$i \leftarrow n$ \textbf{downto} $1$}{
+			$S_i \leftarrow S_{i+1} \land \left(\bigvee_{(\mu,\cdot) \in \mathcal{D}_i} \mu\right)$\;
+		}
+		Инициализировать хеш-таблицу $m_{\mathrm{raw}} : \mathbb{Z}_{>0} \to \mathbb{R}$; вызвать $\procDFS(1,\, G,\, 1)$\;
+		Декодировать ключи $m_{\mathrm{raw}}$ через $\mathrm{ord}$ в \texttt{frozenset}; $K \leftarrow \max(0,\, 1 - \sum m_{\mathrm{raw}})$\;
+		\Return $\mathrm{Finalize}(m_{\mathrm{raw}}, K, \mathrm{rule}, \Theta)$\;
+	}
+	\nonl\myproc{\procDFS{$d,\, \mathrm{cur},\, \mathrm{prod}$}}{
+		\If{$d = n + 1$}{$m_{\mathrm{raw}}[\mathrm{cur}] \mathrel{+}= \mathrm{prod}$; \Return\;}
+		\For{$(\mu, v) \in \mathcal{D}_d$}{
+			$\mathrm{nxt} \leftarrow \mathrm{cur} \land \mu$\;
+			\If{$(\mathrm{nxt} \land S_{d+1}) \neq 0$}{$\procDFS(d + 1,\, \mathrm{nxt},\, \mathrm{prod} \cdot v)$\;}
+		}
+	}
+	\end{SingleSpace}
+	\caption{Псевдокод алгоритма битового распространения ограничений (\texttt{BitmaskCPEngine}) с явным отображением структур данных}
+	\label{alg:bitmask}
+\end{algorithm}
+
+\FloatBarrier
+% =========================================================================
+\section{Иллюстративный пример и пошаговое выполнение} \label{sec:example}
+% =========================================================================
+
+Для наглядной проверки и отладки к проекту приложен эталонный пример диагностики неисправности технического узла из трёх блоков по показаниям трёх независимых датчиков (\texttt{examples/cp\_demo/reference\_input.json} и эквивалентный \texttt{reference\_input.csv}). Фрейм различения состоит из трёх элементарных гипотез $\Theta = \{A, B, C\}$; коэффициент дисконтирования $\alpha = 0{,}2$; полное число комбинаций равно $3 \times 3 \times 4 = 36$. Физический смысл подмножеств фрейма:
+\begin{itemize}
+	\item $\{A\}$, $\{B\}$, $\{C\}$~--- неисправен конкретный блок $A$, блок $B$ или блок $C$ соответственно;
+	\item $\{A,B\}$~--- неисправен блок $A$ или $B$ (датчик не различает их между собой); аналогично $\{A,C\}$;
+	\item $\{A,B,C\} = \Theta$~--- неисправно \emph{что-то} из трёх блоков (датчик не даёт уточнения, полное незнание).
+\end{itemize}
+Входные распределения масс приведены в таблице~\ref{tab:demo_input}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Входные данные иллюстративного примера ($\Theta = \{A, B, C\}$, $\alpha = 0{,}2$)}
+	\label{tab:demo_input}
+	\begin{SingleSpace}
+	\begin{tabular}{|l|c|c|c|c|c|c|}
+		\hline
+		\textbf{Источник} & $\{A\}$ & $\{B\}$ & $\{C\}$ & $\{A,B\}$ & $\{A,C\}$ & $\{A,B,C\}$ \\
+		\hline
+		\texttt{sensor\_1} & 0,5 & --- & --- & 0,3 & --- & 0,2 \\
+		\texttt{sensor\_2} & 0,4 & 0,3 & --- & 0,3 & --- & --- \\
+		\texttt{sensor\_3} & 0,6 & --- & 0,1 & --- & 0,2 & 0,1 \\
+		\hline
+	\end{tabular}
+	\end{SingleSpace}
+\end{table}
+
+\subsection{Новые структуры данных на иллюстративном примере}
+
+В классических реализациях (включая \texttt{DSha}) каждая функция масс хранится как словарь \texttt{dict[frozenset[str], float]}, поэтому вычисление каждого пересечения требует создания нового объекта \texttt{frozenset} и его хеширования. В предложенном движке \texttt{BitmaskCPEngine} (алгоритм~\ref{alg:bitmask}) используются компактные целочисленные структуры данных, показанные ниже на конкретных значениях данного примера:
+
+\begin{enumerate}
+	\item \textbf{Индекс гипотез} (\texttt{universe\_ordered = ('A', 'B', 'C')}, \texttt{elem\_to\_idx = \{'A': 0, 'B': 1, 'C': 2\}})~--- отображение имён гипотез в номера битов ($A \mapsto 001_2 = 1$, $B \mapsto 010_2 = 2$, $C \mapsto 100_2 = 4$; таблица~\ref{tab:bitmask_coding}). Убирает работу со строками из цикла поиска и обеспечивает однократное декодирование результата в конце.
+	\item \textbf{Закодированные домены} (\texttt{encoded}, $\mathcal{E}_1, \mathcal{E}_2, \mathcal{E}_3$)~--- списки пар \texttt{(int, float)} вместо \texttt{dict[frozenset, float]}. Заменяют дорогое пересечение множеств на побитовое $\land$ за $O(1)$:
+	\begin{itemize}
+		\item $\mathcal{E}_1$ (\texttt{sensor\_1}): $[(1,\, 0{,}5),\; (3,\, 0{,}3),\; (7,\, 0{,}2)]$, $U_1 = 111_2 = 7$;
+		\item $\mathcal{E}_2$ (\texttt{sensor\_2}): $[(1,\, 0{,}4),\; (2,\, 0{,}3),\; (3,\, 0{,}3)]$, $U_2 = 011_2 = 3$;
+		\item $\mathcal{E}_3$ (\texttt{sensor\_3}): $[(1,\, 0{,}6),\; (4,\, 0{,}1),\; (5,\, 0{,}2),\; (7,\, 0{,}1)]$, $U_3 = 111_2 = 7$.
+	\end{itemize}
+	\item \textbf{Глобальная граница и суженные домены} ($G = U_1 \land U_2 \land U_3 = 011_2 = 3$, \texttt{filtered}: $\mathcal{D}_1, \mathcal{D}_2, \mathcal{D}_3$)~--- маска гипотез, общих для всех датчиков, и домены после проекции $\mu \land G$ и сортировки \emph{fail-first} по $(|\mathcal{D}_i|,\, \bar{w}_i)$, где $\bar{w}_i$~--- среднее число единиц в масках (средний размер подмножеств). Удаляет заведомо конфликтные элементы (здесь~--- $(4,\, 0{,}1)$) до поиска и ставит самые «узкие» датчики первыми:
+	\begin{itemize}
+		\item $\mathcal{D}_1$ (\texttt{sensor\_2}, $\bar{w}_1 = (1+1+2)/3 = 4/3$): $[(1,\, 0{,}4),\; (2,\, 0{,}3),\; (3,\, 0{,}3)]$;
+		\item $\mathcal{D}_2$ (\texttt{sensor\_3}, $\bar{w}_2 = (1+1+2)/3 = 4/3$): $[(1,\, 0{,}6),\; (1,\, 0{,}2),\; (3,\, 0{,}1)]$;
+		\item $\mathcal{D}_3$ (\texttt{sensor\_1}, $\bar{w}_3 = (1+2+2)/3 = 5/3$): $[(1,\, 0{,}5),\; (3,\, 0{,}3),\; (3,\, 0{,}2)]$.
+	\end{itemize}
+	\item \textbf{Суффиксные границы} (\texttt{suffix\_bound}, $S = [011_2,\, 011_2,\, 011_2,\, 011_2]$)~--- предвычисленный массив масок $S_d$, задающий верхнюю границу пересечения оставшихся датчиков $d\dots n$. Позволяет в DFS за $O(1)$ отсекать бесперспективные ветви проверкой $(\mathrm{nxt} \land S_{d+1}) \neq 0$.
+	\item \textbf{Хеш-таблица накопления} (\texttt{raw\_mask\_masses: dict[int, float]} $= \{1: 0{,}615,\; 2: 0{,}015,\; 3: 0{,}015\}$)~--- словарь ненормированных масс по целочисленным ключам. Избавляет от создания и хеширования \texttt{frozenset} на каждом найденном решении DFS.
+\end{enumerate}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Битовая кодировка подмножеств фрейма $\Theta = \{A, B, C\}$}
+	\label{tab:bitmask_coding}
+	\begin{SingleSpace}
+	\begin{tabular}{|l|c|c|l|}
+		\hline
+		\textbf{Подмножество} & \textbf{Биты ($CBA$)} & \textbf{Десятичный код} & \textbf{Интерпретация} \\
+		\hline
+		$\emptyset$ & $000_2$ & 0 & Пустое пересечение (конфликт) \\
+		$\{A\}$ & $001_2$ & 1 & Неисправен блок $A$ \\
+		$\{B\}$ & $010_2$ & 2 & Неисправен блок $B$ \\
+		$\{A, B\}$ & $011_2$ & 3 & Неисправен блок $A$ или $B$ \\
+		$\{C\}$ & $100_2$ & 4 & Неисправен блок $C$ \\
+		$\{A, C\}$ & $101_2$ & 5 & Неисправен блок $A$ или $C$ \\
+		$\{A, B, C\} = \Theta$ & $111_2$ & 7 & Неисправно что-то из трёх блоков \\
+		\hline
+	\end{tabular}
+	\end{SingleSpace}
+\end{table}
+
+\subsection{Пошаговое выполнение алгоритма \texttt{BitmaskCPEngine}}
+
+Ниже обозначение $\land$ (\texttt{\&}) соответствует побитовому «И» (пересечение множеств), а $\lor$ (\texttt{|})~--- побитовому «ИЛИ» (объединение).
+
+\textbf{Шаг 1. Битовое кодирование.} Входные словари преобразуются в списки $\mathcal{E}_1, \mathcal{E}_2, \mathcal{E}_3$ и маски объединений $U_1 = 111_2$, $U_2 = 011_2$, $U_3 = 111_2$ (см. подраздел выше).
+
+\textbf{Шаг 2. Глобальное распространение ограничений и сужение доменов (Выигрыш~№~1).} Вычисляем глобальную границу:
+\[
+	G = U_1 \land U_2 \land U_3 = 111_2 \land 011_2 \land 111_2 = 011_2 = 3 \quad (\{A, B\}).
+\]
+Гипотеза $C$ (бит $100_2$) отсутствует у \texttt{sensor\_2}, поэтому она мгновенно исключается из рассмотрения. В домене \texttt{sensor\_3} фокальный элемент $\{C\}$ ($100_2$) имеет нулевое пересечение с $G$ ($100_2 \land 011_2 = 0$) и \emph{отсекается ещё до начала поиска}, сокращая пространство поиска с $3 \times 3 \times 4 = 36$ до $3 \times 3 \times 3 = 27$ комбинаций ($-25\%$). Остальные элементы \texttt{sensor\_3} проецируются на $G$: $\{A\} \mapsto 1$ ($0{,}6$), $\{A,C\} \mapsto 1$ ($0{,}2$), $\{A,B,C\} \mapsto 3$ ($0{,}1$).
+
+\textbf{Шаг 3. Поиск DFS с суффиксным отсечением (Выигрыш~№~2).} Ветви, где выбирается $\{B\}$ ($010_2$) у \texttt{sensor\_2} ($\mathcal{D}_1$) одновременно с $\{A\}$ ($001_2$) у \texttt{sensor\_3} ($\mathcal{D}_2$), дают $\mathrm{nxt} = 010_2 \land 001_2 = 0$, отсекаются на проверке $(\mathrm{nxt} \land S_3) = 0$ и не спускаются к перебору 3 элементов \texttt{sensor\_1} ($\mathcal{D}_3$). В итоге в \texttt{raw\_mask\_masses} перечисляются только непустые пересечения:
+\begin{align*}
+	m_{\mathrm{raw}}(\{A\}) &= (0{,}5 + 0{,}3 + 0{,}2)\cdot(0{,}4 + 0{,}3)\cdot(0{,}6 + 0{,}2) + 0{,}5\cdot(0{,}4 + 0{,}3)\cdot 0{,}1 \\
+	&\quad + (0{,}3 + 0{,}2)\cdot 0{,}4\cdot 0{,}1 = 0{,}56 + 0{,}035 + 0{,}02 = 0{,}615, \\
+	m_{\mathrm{raw}}(\{B\}) &= (0{,}3 + 0{,}2)\cdot 0{,}3\cdot 0{,}1 = 0{,}015, \\
+	m_{\mathrm{raw}}(\{A,B\}) &= (0{,}3 + 0{,}2)\cdot 0{,}3\cdot 0{,}1 = 0{,}015.
+\end{align*}
+
+\textbf{Шаг 4. Расчёт конфликта и финализация правил.} Сумма непустых пересечений равна $S_{\mathrm{ok}} = 0{,}615 + 0{,}015 + 0{,}015 = 0{,}645$, откуда по~\eqref{eq:conflict_complement} коэффициент конфликта $K = 1 - 0{,}645 = 0{,}355$.
+\begin{itemize}
+	\item \textbf{Правило Демпстера} (нормировка на $1 - K = 0{,}645$): $m_{\mathrm{D}}(\{A\}) = 0{,}9535$, $m_{\mathrm{D}}(\{B\}) = 0{,}0233$, $m_{\mathrm{D}}(\{A,B\}) = 0{,}0233$; интервалы доверия: $[\mathrm{Bel}(A), \mathrm{Pl}(A)] = [0{,}9535,\, 0{,}9767]$, $[\mathrm{Bel}(B), \mathrm{Pl}(B)] = [0{,}0233,\, 0{,}0465]$, $[\mathrm{Bel}(C), \mathrm{Pl}(C)] = [0,\, 0]$.
+	\item \textbf{Дисконтирование ($\alpha = 0{,}2$) + Демпстер}: конфликт снижается до $K = 0{,}2547$, $m_{\mathrm{D}}^{\alpha}(\{A\}) = 0{,}8235$, $m_{\mathrm{D}}^{\alpha}(\{A,B\}) = 0{,}0721$, $m_{\mathrm{D}}^{\alpha}(\{B\}) = 0{,}0541$, $m_{\mathrm{D}}^{\alpha}(\{A,B,C\}) = 0{,}0271$, $m_{\mathrm{D}}^{\alpha}(\{A,C\}) = 0{,}0155$, $m_{\mathrm{D}}^{\alpha}(\{C\}) = 0{,}0077$.
+	\item \textbf{Правило Ягера}: $m_{\mathrm{Y}}(\{A\}) = 0{,}615$, $m_{\mathrm{Y}}(\{B\}) = 0{,}015$, $m_{\mathrm{Y}}(\{A,B\}) = 0{,}015$, $m_{\mathrm{Y}}(\{A,B,C\}) = 0{,}355$.
+\end{itemize}
+Оба движка (\texttt{cp\_sat} и \texttt{cp\_bitmask}) при запуске \texttt{demo\_cp.py} на JSON и CSV совпадают с эталонным файлом \texttt{reference\_expected\_output.json} с нулевой максимальной погрешностью ($< 10^{-16}$).
+
+% =========================================================================
+\section{Результаты экспериментов} \label{sec:results}
+% =========================================================================
+
+Экспериментальная проверка проводилась в двух дополняющих друг друга сериях: на полном наборе из 32 тестов официального \texttt{DS-Benchmark} (Windows, Python~3.11) и на серии синтетических тестов масштабирования числа источников $n = 6\dots 14$ по методике~\cite{Kaltsounidis2020}.
+
+\subsection{Результаты на официальном \texttt{DS-Benchmark} (32 теста)}
+
+На едином сгенерированном наборе данных сравнивались эталонная реализация авторов \texttt{our} (\texttt{DSha}) и разработанные CP-адаптеры \texttt{cp\_bitmask} и \texttt{cp\_sat}. В таблице~\ref{tab:ds_bench_results} и на рисунке~\ref{fig:ds_bench} приведены средние и медианные времена выполнения по всем четырём этапам конвейера, а также показатели совпадения с \texttt{our}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Производительность и точность реализаций на 32 тестах \texttt{DS-Benchmark}}
+	\label{tab:ds_bench_results}
+	\begin{SingleSpace}
+	\resizebox{\linewidth}{!}{
+	\begin{tabular}{|l|c|c|c|c|}
+		\hline
+		\textbf{Этап / метрика} & \textbf{\texttt{our} (\texttt{DSha})} & \textbf{\texttt{cp\_bitmask}} & \textbf{\texttt{cp\_sat}} & \textbf{Точность (\texttt{cp\_bitmask} / \texttt{cp\_sat})} \\
+		\hline
+		Шаг 1: исходные $\mathrm{Bel}/\mathrm{Pl}$, ср. (мед.), мс & 734,32 (726,01) & \textbf{664,88} (634,34) & 668,48 (646,32) & 97,00\% \\
+		Шаг 2: правило Демпстера, ср. (мед.), мс & \textbf{368,11} (329,44) & 512,30 (457,22) & 1760,52 (1565,91) & \textbf{100,00\%} (547/547) \\
+		Шаг 3: дисконт. + Демпстер, ср. (мед.), мс & \textbf{702,88} (709,26) & 1049,48 (1032,78) & 2870,25 (2782,39) & 91,22\% / 89,44\% ($\le 9\cdot 10^{-10}$) \\
+		Шаг 4: правило Ягера, ср. (мед.), мс & \textbf{422,25} (376,95) & 552,09 (496,58) & 1907,65 (1722,20) & 70,68\% (см. разд.~\ref{sec:discussion}) \\
+		\hline
+		\textbf{Полное время теста, ср. (мед.), мс} & \textbf{2175,48} (2151,21) & 2758,34 (2519,21) & 7233,90 (6725,93) & 90,90\% / 90,38\% всего \\
+		\hline
+	\end{tabular}}
+	\end{SingleSpace}
+	\smallskip
+	\footnotesize\emph{Примечание.} Сумма средних по шагам 1--4 незначительно отличается от среднего полного времени теста, поскольку на 5 тестах с полным конфликтом ($K = 1$) шаги комбинирования прерываются исключением и учитываются отдельно в статистике шага. На шаге~3 расхождения с \texttt{our} не превышают $9\cdot 10^{-10}$ и вызваны разницей в отсечении близких к нулю масс после дисконтирования при строгом допуске сравнения.
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.98\linewidth]{my_folder/images/ds_benchmark_comparison}
+	\caption{Сравнение среднего и медианного времени выполнения \texttt{our} (\texttt{DSha}), \texttt{cp\_bitmask} и \texttt{cp\_sat} по 4 этапам официального \texttt{DS-Benchmark} (32 теста)}
+	\label{fig:ds_bench}
+\end{figure}
+
+На этапе~1 оба CP-адаптера опередили эталонный \texttt{DSha} примерно на 9{,}5\%. На этапах комбинирования (шаги~2--4) \texttt{cp\_bitmask} оказался в $2{,}73\times$--$3{,}46\times$ быстрее \texttt{cp\_sat} (и в $2{,}62\times$ по полному времени теста), а на тяжёлом тесте \texttt{xlarge\_001} практически сравнялся с \texttt{DSha} (3589{,}3~мс против 3468{,}8~мс, разница 3{,}5\%).
+
+\subsection{Масштабирование по числу источников ($n = 6\dots 14$)}
+
+Для оценки асимптотического выигрыша CP при росте числа источников проведены эксперименты по протоколу~\cite{Kaltsounidis2020} ($|\Theta| = 20$, $q = 3$). Помимо наивного перебора (\emph{generate-and-test}), \texttt{CP-SAT} и \texttt{Bitmask CP}, в сравнение включена попарная схема \texttt{Pairwise frozenset} (аналог \texttt{DSha}). Результаты показаны на рисунке~\ref{fig:scaling}.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.98\linewidth]{my_folder/images/cp_scaling_charts}
+	\caption{Эксперименты масштабирования CP: (1)~рост числа источников $n = 6\dots 14$; (2)~разреженные против плотных множеств ($n = 8$); (3)~прямой расчёт $\mathrm{Bel}(A)$ ($n = 10$); (4)~полный 4-шаговый конвейер ($n = 8$)}
+	\label{fig:scaling}
+\end{figure}
+
+На панели~1 при $n = 12$ ($3^{12} = 531\,441$ комбинаций, из них 8 непустых) наивный перебор занимает $6463{,}50$~мс, тогда как \texttt{CP-SAT} выполняется за $3{,}44$~мс (ускорение $\approx 1879\times$), \texttt{Bitmask CP} --- за $0{,}48$~мс (ускорение $\approx 13\,600\times$), а попарный \texttt{frozenset} --- за $0{,}22$~мс. При $n = 13\dots 14$ (до $4{,}78\cdot 10^6$ комбинаций) перебор становится практически невыполнимым, тогда как время \texttt{CP-SAT} ($3{,}50$~мс) и \texttt{Bitmask CP} ($0{,}44$~мс) остаётся стабильным.
+
+На панели~2 (плотные множества при $n = 8$, 5221/6561 непустых комбинаций) время \texttt{CP-SAT} возрастает до $320{,}85$~мс против $79{,}65$~мс у перебора, $15{,}50$~мс у \texttt{Bitmask CP} и $7{,}96$~мс у попарного \texttt{frozenset}. На панели~3 (прямой расчёт $\mathrm{Bel}(A)$ при $n = 10$ для целевых множеств $|A| \in \{2, 5, 10, 15, 20\}$) оба CP-движка показывают время, практически не зависящее от $|A|$ ($4{,}7$--$5{,}1$~мс для \texttt{CP-SAT} и $0{,}48$--$0{,}71$~мс для \texttt{Bitmask CP} против $330$--$360$~мс у перебора). На панели~4 (полный 4-шаговый конвейер при $n = 8$) \texttt{Bitmask CP} ($21{,}8$~мс, $124$~КБ) более чем в 22 раза быстрее \texttt{CP-SAT} ($484{,}7$~мс) и в 68 раз быстрее перебора ($1494{,}5$~мс), уступая лишь попарному \texttt{frozenset} ($9{,}5$~мс, $133$~КБ), который выигрывает на умеренном $n$ за счёт отсутствия рекурсивного обхода.
+
+% =========================================================================
+\section{Обсуждение} \label{sec:discussion}
+% =========================================================================
+
+Полученные экспериментальные данные позволяют сформулировать три содержательных вывода, полностью согласующихся с результатами~\cite{Kaltsounidis2020} и~\cite{Parkhomenko2026}:
+
+\begin{enumerate}
+	\item \textbf{Граница применимости CP-SAT.} В тяжёлых тестах \texttt{DS-Benchmark} (\texttt{large}, \texttt{xlarge}, \texttt{stress}) число источников равно $n = 2$ при крупном фрейме $|\Theta| = 11\dots 25$. При $n = 2$ экспоненциального дерева поиска нет, поэтому накладные расходы OR-Tools на построение и пресолвинг CSP-модели не окупаются (итоговое время в $3{,}3\times$ выше \texttt{DSha}). При росте числа источников ($n \ge 8\dots 14$) на разреженных данных ситуация радикально меняется: CP отсекает подавляющую часть дерева и выигрывает у перебора на три--четыре порядка. Битовое распространение \texttt{cp\_bitmask} снимает основную часть накладных расходов универсального решателя и остаётся эффективным в обоих режимах.
+	\item \textbf{Неассоциативность правила Ягера (шаг~4: 70{,}68\%).} Правило Ягера~\eqref{eq:yager} неассоциативно при $n > 2$: в \texttt{our\_adapter.py} оно вычисляется последовательно попарно, тогда как CP-движки реализуют истинное $n$-арное объединение. Оба варианта математически корректны, но дают различные значения при $n \ge 3$, что и объясняет расхождение на 4-м этапе.
+	\item \textbf{Строгая обработка полного конфликта ($K = 1$).} На пяти тестах \texttt{DS-Benchmark} (\texttt{medium\_003}, \texttt{medium\_005}, \texttt{medium\_006}, \texttt{special\_conflict}, \texttt{stress\_001}) CP-движки строго выбрасывают \texttt{ValueError} при $K = 1$, поскольку знаменатель $1 - K$ в~\eqref{eq:dempster} обнуляется; \texttt{our} отметил статус \texttt{full\_conflict} лишь на двух из них, а на трёх тестах шага~1 наблюдались мелкие отличия из-за ненулевой массы на пустом множестве \texttt{"\{\}"} во входных данных.
+\end{enumerate}
+
+% =========================================================================
+\section{Инструкция по установке, развёртыванию и запуску} \label{sec:install}
+% =========================================================================
+
+Для быстрого развёртывания и проверки кода на \emph{code review} требуется Python~3.10+ и клонированный репозиторий \texttt{DS-Benchmark}~\cite{DSBenchmarkRepo}.
+
+\begin{enumerate}
+	\item Клонировать репозиторий \texttt{DS-Benchmark} и распаковать архив аддона \texttt{ds\_benchmark\_cp\_addon.zip} в корень проекта (с заменой \texttt{src/adapters/factory.py}):
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,frame=single,numbers=none,columns=fullflexible]
+git clone https://github.com/DM-groups/DS-Benchmark.git
+cd DS-Benchmark
+pip install -r requirements.txt
+pip install ortools
+\end{lstlisting}
+	\item Запустить иллюстративный пример с автоматической сверкой против эталонного выхода (\texttt{examples/cp\_demo/reference\_expected\_output.json}) в форматах JSON и CSV:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,frame=single,numbers=none,columns=fullflexible]
+python demo_cp.py
+python demo_cp.py --input examples/cp_demo/reference_input.csv
+\end{lstlisting}
+	\vspace{\baselineskip}
+	\item Запустить программу на произвольном входном файле переменного объёма (JSON или CSV):
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,frame=single,numbers=none,columns=fullflexible]
+python demo_cp.py --input path/to/custom_data.csv --no-reference
+\end{lstlisting}
+	\item Проверить модульные тесты и воспроизвести полный прогон бенчмарка:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,frame=single,numbers=none,columns=fullflexible]
+python -m unittest tests/test_cp_adapters_dass.py -v
+python scripts/run_benchmark.py --adapters our cp_sat cp_bitmask
+\end{lstlisting}
+\end{enumerate}
+
+% =========================================================================
+\section*{Выводы} \label{sec:conclusion}
+\addcontentsline{toc}{section}{Выводы}
+% =========================================================================
+
+В ходе практической работы №~1.6 парадигма Constraint Programming успешно внедрена в открытый фреймворк \texttt{DS-Benchmark} в виде двух адаптеров (\texttt{cp\_sat} и \texttt{cp\_bitmask}). Подтверждена 100\% точность по правилу Демпстера, реализован импорт данных переменного объёма в форматах JSON и CSV с автоматической эталонной верификацией, а также экспериментально установлены границы эффективности CP: универсальный CP-SAT оправдан при большом числе разреженных источников ($n \ge 8\dots 14$, ускорение до $1879\times$ для CP-SAT и свыше $13\,600\times$ для \texttt{cp\_bitmask} при $n = 12$), тогда как специализированное битовое распространение \texttt{cp\_bitmask} в $2{,}7$--$3{,}5$ раза быстрее CP-SAT на этапах комбинирования ($2{,}6\times$ по полному времени теста) в \texttt{DS-Benchmark} и остаётся конкурентоспособным с оптимизированной реализацией \texttt{DSha}.
+
+\FloatBarrier
+\section*{Библиографический список}
+\addcontentsline{toc}{section}{Библиографический список}
+\printbibliography
+\end{refsection}
+\newpage

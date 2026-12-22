@@ -1,0 +1,11 @@
+source_id,focal_element,mass
+sensor_1,{A},0.5
+sensor_1,"{A,B}",0.3
+sensor_1,"{A,B,C}",0.2
+sensor_2,{A},0.4
+sensor_2,{B},0.3
+sensor_2,"{A,B}",0.3
+sensor_3,{A},0.6
+sensor_3,{C},0.1
+sensor_3,"{A,C}",0.2
+sensor_3,"{A,B,C}",0.1

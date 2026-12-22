@@ -1,0 +1,5 @@
+experiment,n_masses,q_focals,adapter,time_ms,peak_kb,non_empty,conflict_k
+exp4_4step_pipeline,8,3,Generate-and-Test (baseline),1494.487,100.12,3240,0.983043
+exp4_4step_pipeline,8,3,Pairwise frozenset (DSha-style),9.464,133.05,1068,0.983043
+exp4_4step_pipeline,8,3,CP-SAT (OR-Tools),484.746,126.32,3240,0.983043
+exp4_4step_pipeline,8,3,Bitmask CP (Propagation),21.835,124.16,3240,0.983043
