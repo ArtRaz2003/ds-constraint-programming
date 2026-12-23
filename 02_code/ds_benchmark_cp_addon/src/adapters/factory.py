@@ -1,11 +1,12 @@
 # src/adapters/factory.py
-"""Реестр и фабрика адаптеров DS-Benchmark (расширенная CP-адаптерами)."""
+"""Реестр и фабрика адаптеров DS-Benchmark (расширенная CP-адаптерами и DSha+CP)."""
 
 from typing import Dict, List, Type
 
 from .base_adapter import BaseDempsterShaferAdapter
 from .cp_bitmask_adapter import CpBitmaskAdapter
 from .cp_sat_adapter import CpSatAdapter
+from .dsha_cp_adapter import DShaCpHybridAdapter, DShaCpSatAdapter
 from .dstpy_adapter import DstPyAdapter
 from .dstz_adapter import DstzAdapter
 from .our_adapter import OurImplementationAdapter
@@ -18,8 +19,10 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseDempsterShaferAdapter]] = {
     "dst_py": DstPyAdapter,
     "dstz": DstzAdapter,
     "pyds": PyDempsterShaferAdapter,
-    "cp_sat": CpSatAdapter,          # Constraint Programming на Google OR-Tools CP-SAT
-    "cp_bitmask": CpBitmaskAdapter,  # Constraint Propagation на битовых масках
+    "cp_sat": CpSatAdapter,                  # Constraint Programming на Google OR-Tools CP-SAT
+    "cp_bitmask": CpBitmaskAdapter,          # Constraint Propagation на битовых масках
+    "dsha_cp_sat": DShaCpSatAdapter,         # DSha (frozenset) со встроенным CP-SAT
+    "dsha_cp_hybrid": DShaCpHybridAdapter,   # DSha (frozenset) с CP-префильтрацией и адаптивным движком
 }
 
 # Удобные псевдонимы для запуска из командной строки.
@@ -32,6 +35,9 @@ ALIASES: Dict[str, str] = {
     "cpsat": "cp_sat",
     "bitmask": "cp_bitmask",
     "cpbitmask": "cp_bitmask",
+    "dshacpsat": "dsha_cp_sat",
+    "dshacphybrid": "dsha_cp_hybrid",
+    "dsha_cp": "dsha_cp_hybrid",
 }
 
 
