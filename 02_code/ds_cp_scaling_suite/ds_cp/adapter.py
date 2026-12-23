@@ -1,11 +1,4 @@
-"""Unified DS-Benchmark adapter interface for reproducible 4-step profiling.
-
-Mirrors the 4-step evaluation pipeline from Parkhomenko, Novikov, Plekhanov (2026):
-1. Discounting (Shafer discounting of evidence sources)
-2. Dempster's rule of combination
-3. Yager's rule of combination
-4. Belief & Plausibility computation on target hypotheses
-"""
+"""Unified DS-Benchmark adapter interface for reproducible 4-step profiling."""
 
 from __future__ import annotations
 
