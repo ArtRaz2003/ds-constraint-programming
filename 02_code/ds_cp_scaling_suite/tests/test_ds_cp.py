@@ -1,4 +1,4 @@
-"""Unit tests verifying numerical equivalence across all Dempster-Shafer engines."""
+"""Модульные тесты, проверяющие численную эквивалентность всех движков теории Демпстера — Шейфера."""
 
 from __future__ import annotations
 
