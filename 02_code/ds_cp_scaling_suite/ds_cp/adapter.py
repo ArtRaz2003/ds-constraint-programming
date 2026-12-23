@@ -1,4 +1,4 @@
-"""Unified DS-Benchmark adapter interface for reproducible 4-step profiling."""
+"""Единый интерфейс адаптеров DS-Benchmark для воспроизводимого 4-шагового профилирования."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .types import FocalSet, MassFunction, discount_mass
 
 @dataclass
 class PipelineResult:
-    """Output of the 4-step Dempster-Shafer pipeline."""
+    """Результат выполнения 4-шагового конвейера теории Демпстера — Шейфера."""
 
     adapter_name: str
     dempster_mass: MassFunction
@@ -31,7 +31,7 @@ class PipelineResult:
 
 
 class DSAdapter(ABC):
-    """Unified adapter interface compatible with DS-Benchmark workflow."""
+    """Единый интерфейс адаптера, совместимый с рабочим процессом DS-Benchmark."""
 
     name: str
 
@@ -42,7 +42,7 @@ class DSAdapter(ABC):
         rule: str,
         universe: FocalSet,
     ) -> Tuple[MassFunction, CombinationStats]:
-        """Combine n mass functions using the specified rule ('dempster' or 'yager')."""
+        """Комбинировать n функций масс по заданному правилу ('dempster' или 'yager')."""
 
     def run_4step_pipeline(
         self,
@@ -51,20 +51,20 @@ class DSAdapter(ABC):
         universe: FocalSet,
         query_targets: Sequence[FocalSet],
     ) -> PipelineResult:
-        """Execute the complete 4-step Dempster-Shafer workflow."""
-        # Step 1: Discounting
+        """Выполнить полный 4-шаговый конвейер теории Демпстера — Шейфера."""
+        # Шаг 1: Дисконтирование
         discounted = [
             discount_mass(m, alpha, universe)
             for m, alpha in zip(mass_functions, reliabilities)
         ]
 
-        # Step 2: Dempster's rule of combination
+        # Шаг 2: Правило комбинирования Демпстера
         dempster_mass, d_stats = self.combine(discounted, rule="dempster", universe=universe)
 
-        # Step 3: Yager's rule of combination
+        # Шаг 3: Правило комбинирования Ягера
         yager_mass, y_stats = self.combine(discounted, rule="yager", universe=universe)
 
-        # Step 4: Belief and Plausibility on query targets (over Dempster joint mass)
+        # Шаг 4: Вычисление доверия (Bel) и правдоподобия (Pl) для целевых множеств (по объединённой массе Демпстера)
         beliefs = {t: belief(dempster_mass, t) for t in query_targets}
         plausibilities = {t: plausibility(dempster_mass, t) for t in query_targets}
 
