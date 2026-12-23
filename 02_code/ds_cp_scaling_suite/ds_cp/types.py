@@ -1,4 +1,4 @@
-"""Core data types, validation, and Shafer discounting for Dempster-Shafer Theory."""
+"""Базовые типы данных, валидация и дисконтирование Шейфера."""
 
 from __future__ import annotations
 
@@ -9,13 +9,7 @@ MassFunction = Dict[FocalSet, float]
 
 
 def validate_mass_function(mass: MassFunction, tol: float = 1e-6) -> None:
-    """Validate that a mass function satisfies Dempster-Shafer axioms.
-
-    Axioms:
-    - m(empty_set) == 0 (no empty focal elements)
-    - m(A) >= 0 for all focal elements A
-    - sum(m(A)) == 1 within tolerance `tol`
-    """
+    """Проверить, что функция масс удовлетворяет аксиомам теории Демпстера — Шейфера."""
     if not mass:
         raise ValueError("Mass function cannot be empty.")
 
@@ -38,14 +32,7 @@ def discount_mass(
     reliability: float,
     universe: FocalSet,
 ) -> MassFunction:
-    """Apply Shafer's discounting rule with reliability factor alpha in [0, 1].
-
-    m^alpha(A) = alpha * m(A)                  for A != U
-    m^alpha(U) = (1 - alpha) + alpha * m(U)    for A == U
-
-    If alpha == 1.0, the source is fully reliable (mass unchanged).
-    If alpha == 0.0, the source is completely discounted (all mass assigned to U).
-    """
+    """Применить правило дисконтирования Шейфера с коэффициентом надёжности alpha из [0, 1]. """
     if not (0.0 <= reliability <= 1.0):
         raise ValueError(f"Reliability factor alpha must be in [0, 1], got {reliability}.")
 
@@ -71,7 +58,7 @@ def build_universe_index(
     mass_functions: Sequence[MassFunction],
     universe: Iterable[Hashable] | None = None,
 ) -> Tuple[Tuple[Hashable, ...], Dict[Hashable, int]]:
-    """Build deterministic element-to-index mapping for the frame of discernment U."""
+    """Построить детерминированное отображение элементов фрейма различения U в индексы."""
     elements = set(universe) if universe is not None else set()
     for m in mass_functions:
         for focal_set in m:
