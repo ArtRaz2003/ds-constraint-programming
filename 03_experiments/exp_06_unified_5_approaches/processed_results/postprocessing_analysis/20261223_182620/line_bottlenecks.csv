@@ -1,0 +1,20 @@
+library,stage,profiler,filename,line,total_time_s,hits,code
+our,step1,line,src/core/dempster_core.py,46,4.663102,14583,"return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+our,step1,line,src/core/dempster_core.py,41,4.449073,14130,"return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+our,step1,line,src/core/dempster_core.py,15,0.51629,3714,self.frame = frame_of_discernment
+our,step1,line,src/core/dempster_core.py,14,0.153276,1278,"def __init__(self, frame_of_discernment: Set[str]):"
+our,step2,line,src/core/dempster_core.py,46,1.349446,4254,"return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+our,step2,line,src/core/dempster_core.py,41,1.328857,4188,"return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+our,step2,line,src/core/dempster_core.py,15,0.140225,993,self.frame = frame_of_discernment
+our,step2,line,src/core/dempster_core.py,61,0.085209,606,"for s2, m2 in bpa2.items():"
+our,step2,line,src/core/dempster_core.py,52,0.08489,606,"for s2, m2 in bpa2.items():"
+our,step3,line,src/core/dempster_core.py,46,4.136516,11121,"return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+our,step3,line,src/core/dempster_core.py,41,3.610982,9900,"return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+our,step3,line,src/core/dempster_core.py,61,0.40944,2265,"for s2, m2 in bpa2.items():"
+our,step3,line,src/core/dempster_core.py,52,0.403442,2265,"for s2, m2 in bpa2.items():"
+our,step3,line,src/core/dempster_core.py,53,0.285055,1584,if s1.isdisjoint(s2):
+our,step4,line,src/core/dempster_core.py,46,2.538661,6858,"return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+our,step4,line,src/core/dempster_core.py,41,2.13077,5976,"return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+our,step4,line,src/core/dempster_core.py,15,0.149426,918,self.frame = frame_of_discernment
+our,step4,line,src/core/dempster_core.py,107,0.144156,945,"for s2, m2 in bpa2.items():"
+our,step4,line,src/core/dempster_core.py,108,0.079104,519,intersection = s1 & s2

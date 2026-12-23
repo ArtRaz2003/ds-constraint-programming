@@ -1,0 +1,1181 @@
+=== Тест: large_001 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\large_001_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\large_001_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\large_001_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\large_001_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\large_001_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          42/42 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          42/42 |     100.00 |      100.00 |    2.220e-16 |     1.057e-17 |       0 |     0
+cp_sat   | step4 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          42/42 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          42/42 |     100.00 |      100.00 |    2.220e-16 |     1.057e-17 |       0 |     0
+dsha_cp_sat | step4 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        157/157 |     100.00 |      100.00
+cp_sat   |        157/157 |     100.00 |      100.00
+dsha_cp_hybrid |        157/157 |     100.00 |      100.00
+dsha_cp_sat |        157/157 |     100.00 |      100.00
+
+=== Тест: large_002 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\large_002_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\large_002_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\large_002_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\large_002_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\large_002_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          96/96 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_supported |           0/32 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      32 |     0
+cp_bitmask | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          33/35 |      94.29 |       42.86 |    1.000e+00 |     4.848e-01 |       2 |     0
+cp_sat   | step1 | supported     |          96/96 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_supported |           0/32 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      32 |     0
+cp_sat   | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          33/35 |      94.29 |       42.86 |    1.000e+00 |     4.848e-01 |       2 |     0
+dsha_cp_hybrid | step1 | supported     |          96/96 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_supported |           0/32 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      32 |     0
+dsha_cp_hybrid | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          33/35 |      94.29 |       42.86 |    1.000e+00 |     4.848e-01 |       2 |     0
+dsha_cp_sat | step1 | supported     |          96/96 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_supported |           0/32 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      32 |     0
+dsha_cp_sat | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          33/35 |      94.29 |       42.86 |    1.000e+00 |     4.848e-01 |       2 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        178/180 |      98.89 |       88.89
+cp_sat   |        178/180 |      98.89 |       88.89
+dsha_cp_hybrid |        178/180 |      98.89 |       88.89
+dsha_cp_sat |        178/180 |      98.89 |       88.89
+
+=== Тест: large_003 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\large_003_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\large_003_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\large_003_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\large_003_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\large_003_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          90/90 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_supported |           0/30 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      30 |     0
+cp_bitmask | step3 | supported     |          54/54 |     100.00 |       40.74 |    2.200e-09 |     2.370e-10 |       0 |     0
+cp_bitmask | step4 | supported     |          31/34 |      91.18 |       32.35 |    8.840e-01 |     4.278e-01 |       3 |     0
+cp_sat   | step1 | supported     |          90/90 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_supported |           0/30 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      30 |     0
+cp_sat   | step3 | supported     |          54/54 |     100.00 |       40.74 |    2.200e-09 |     2.370e-10 |       0 |     0
+cp_sat   | step4 | supported     |          31/34 |      91.18 |       32.35 |    8.840e-01 |     4.278e-01 |       3 |     0
+dsha_cp_hybrid | step1 | supported     |          90/90 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_supported |           0/30 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      30 |     0
+dsha_cp_hybrid | step3 | supported     |          54/54 |     100.00 |       40.74 |    2.200e-09 |     2.370e-10 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          31/34 |      91.18 |       32.35 |    8.840e-01 |     4.278e-01 |       3 |     0
+dsha_cp_sat | step1 | supported     |          90/90 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_supported |           0/30 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      30 |     0
+dsha_cp_sat | step3 | supported     |          54/54 |     100.00 |       40.74 |    2.200e-09 |     2.370e-10 |       0 |     0
+dsha_cp_sat | step4 | supported     |          31/34 |      91.18 |       32.35 |    8.840e-01 |     4.278e-01 |       3 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        175/178 |      98.31 |       69.10
+cp_sat   |        175/178 |      98.31 |       69.10
+dsha_cp_hybrid |        175/178 |      98.31 |       69.10
+dsha_cp_sat |        175/178 |      98.31 |       69.10
+
+=== Тест: large_004 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\large_004_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\large_004_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\large_004_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\large_004_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\large_004_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          48/48 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          41/41 |     100.00 |       87.80 |    1.000e-10 |     1.220e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          48/48 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          41/41 |     100.00 |       87.80 |    1.000e-10 |     1.220e-11 |       0 |     0
+cp_sat   | step4 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          48/48 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          41/41 |     100.00 |       87.80 |    1.000e-10 |     1.220e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          48/48 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          41/41 |     100.00 |       87.80 |    1.000e-10 |     1.220e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          29/29 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        146/146 |     100.00 |       96.58
+cp_sat   |        146/146 |     100.00 |       96.58
+dsha_cp_hybrid |        146/146 |     100.00 |       96.58
+dsha_cp_sat |        146/146 |     100.00 |       96.58
+
+=== Тест: medium_001 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\medium_001_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\medium_001_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\medium_001_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\medium_001_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\medium_001_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          66/66 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_supported |           0/22 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      22 |     0
+cp_bitmask | step3 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          23/25 |      92.00 |       48.00 |    1.000e+00 |     3.623e-01 |       2 |     0
+cp_sat   | step1 | supported     |          66/66 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_supported |           0/22 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      22 |     0
+cp_sat   | step3 | supported     |          39/39 |     100.00 |      100.00 |    2.220e-16 |     1.139e-17 |       0 |     0
+cp_sat   | step4 | supported     |          23/25 |      92.00 |       48.00 |    1.000e+00 |     3.623e-01 |       2 |     0
+dsha_cp_hybrid | step1 | supported     |          66/66 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_supported |           0/22 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      22 |     0
+dsha_cp_hybrid | step3 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          23/25 |      92.00 |       48.00 |    1.000e+00 |     3.623e-01 |       2 |     0
+dsha_cp_sat | step1 | supported     |          66/66 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_supported |           0/22 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      22 |     0
+dsha_cp_sat | step3 | supported     |          39/39 |     100.00 |      100.00 |    2.220e-16 |     1.139e-17 |       0 |     0
+dsha_cp_sat | step4 | supported     |          23/25 |      92.00 |       48.00 |    1.000e+00 |     3.623e-01 |       2 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        128/130 |      98.46 |       90.00
+cp_sat   |        128/130 |      98.46 |       90.00
+dsha_cp_hybrid |        128/130 |      98.46 |       90.00
+dsha_cp_sat |        128/130 |      98.46 |       90.00
+
+=== Тест: medium_002 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\medium_002_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\medium_002_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\medium_002_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\medium_002_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\medium_002_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          28/28 |     100.00 |       50.00 |    7.000e-10 |     1.250e-10 |       0 |     0
+cp_bitmask | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          28/28 |     100.00 |       50.00 |    7.000e-10 |     1.250e-10 |       0 |     0
+cp_sat   | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          28/28 |     100.00 |       50.00 |    7.000e-10 |     1.250e-10 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          28/28 |     100.00 |       50.00 |    7.000e-10 |     1.250e-10 |       0 |     0
+dsha_cp_sat | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          95/95 |     100.00 |       85.26
+cp_sat   |          95/95 |     100.00 |       85.26
+dsha_cp_hybrid |          95/95 |     100.00 |       85.26
+dsha_cp_sat |          95/95 |     100.00 |       85.26
+
+=== Тест: medium_003 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\medium_003_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\medium_003_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\medium_003_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\medium_003_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\medium_003_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          54/54 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          19/19 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          37/37 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          20/22 |      90.91 |       31.82 |    7.542e-01 |     3.412e-01 |       2 |     0
+cp_sat   | step1 | supported     |          54/54 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          19/19 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          37/37 |     100.00 |      100.00 |    1.110e-16 |     6.001e-18 |       0 |     0
+cp_sat   | step4 | supported     |          20/22 |      90.91 |       31.82 |    7.542e-01 |     3.412e-01 |       2 |     0
+dsha_cp_hybrid | step1 | supported     |          54/54 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          19/19 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          37/37 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          20/22 |      90.91 |       31.82 |    7.542e-01 |     3.412e-01 |       2 |     0
+dsha_cp_sat | step1 | supported     |          54/54 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          19/19 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          37/37 |     100.00 |      100.00 |    1.110e-16 |     6.001e-18 |       0 |     0
+dsha_cp_sat | step4 | supported     |          20/22 |      90.91 |       31.82 |    7.542e-01 |     3.412e-01 |       2 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        130/132 |      98.48 |       88.64
+cp_sat   |        130/132 |      98.48 |       88.64
+dsha_cp_hybrid |        130/132 |      98.48 |       88.64
+dsha_cp_sat |        130/132 |      98.48 |       88.64
+
+=== Тест: medium_004 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\medium_004_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\medium_004_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\medium_004_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\medium_004_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\medium_004_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          64/64 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          41/41 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          18/21 |      85.71 |       28.57 |    4.936e-02 |     2.315e-02 |       3 |     0
+cp_sat   | step1 | supported     |          64/64 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          41/41 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          18/21 |      85.71 |       28.57 |    4.936e-02 |     2.315e-02 |       3 |     0
+dsha_cp_hybrid | step1 | supported     |          64/64 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          41/41 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          18/21 |      85.71 |       28.57 |    4.936e-02 |     2.315e-02 |       3 |     0
+dsha_cp_sat | step1 | supported     |          64/64 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          41/41 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          18/21 |      85.71 |       28.57 |    4.936e-02 |     2.315e-02 |       3 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        140/143 |      97.90 |       89.51
+cp_sat   |        140/143 |      97.90 |       89.51
+dsha_cp_hybrid |        140/143 |      97.90 |       89.51
+dsha_cp_sat |        140/143 |      97.90 |       89.51
+
+=== Тест: medium_005 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\medium_005_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\medium_005_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\medium_005_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\medium_005_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\medium_005_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          34/34 |     100.00 |       58.82 |    5.000e-10 |     7.647e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          22/22 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          34/34 |     100.00 |       58.82 |    5.000e-10 |     7.647e-11 |       0 |     0
+cp_sat   | step4 | supported     |          22/22 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          34/34 |     100.00 |       58.82 |    5.000e-10 |     7.647e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          22/22 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          34/34 |     100.00 |       58.82 |    5.000e-10 |     7.647e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          22/22 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        117/117 |     100.00 |       88.03
+cp_sat   |        117/117 |     100.00 |       88.03
+dsha_cp_hybrid |        117/117 |     100.00 |       88.03
+dsha_cp_sat |        117/117 |     100.00 |       88.03
+
+=== Тест: medium_006 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\medium_006_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\medium_006_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\medium_006_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\medium_006_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\medium_006_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          80/80 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_applicable |            0/0 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          45/45 |     100.00 |       62.22 |    8.000e-10 |     8.889e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          21/24 |      87.50 |       25.00 |    3.517e-01 |     1.675e-01 |       3 |     0
+cp_sat   | step1 | supported     |          80/80 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_applicable |            0/0 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          45/45 |     100.00 |       62.22 |    8.000e-10 |     8.889e-11 |       0 |     0
+cp_sat   | step4 | supported     |          21/24 |      87.50 |       25.00 |    3.517e-01 |     1.675e-01 |       3 |     0
+dsha_cp_hybrid | step1 | supported     |          80/80 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_applicable |            0/0 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          45/45 |     100.00 |       62.22 |    8.000e-10 |     8.889e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          21/24 |      87.50 |       25.00 |    3.517e-01 |     1.675e-01 |       3 |     0
+dsha_cp_sat | step1 | supported     |          80/80 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_applicable |            0/0 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          45/45 |     100.00 |       62.22 |    8.000e-10 |     8.889e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          21/24 |      87.50 |       25.00 |    3.517e-01 |     1.675e-01 |       3 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        146/149 |      97.99 |       76.51
+cp_sat   |        146/149 |      97.99 |       76.51
+dsha_cp_hybrid |        146/149 |      97.99 |       76.51
+dsha_cp_sat |        146/149 |      97.99 |       76.51
+
+=== Тест: small_001 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_001_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_001_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_001_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_001_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_001_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          24/24 |     100.00 |      100.00 |    2.220e-16 |     1.850e-17 |       0 |     0
+cp_bitmask | step4 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          24/24 |     100.00 |      100.00 |    2.220e-16 |     1.908e-17 |       0 |     0
+cp_sat   | step4 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          24/24 |     100.00 |      100.00 |    2.220e-16 |     1.850e-17 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          24/24 |     100.00 |      100.00 |    2.220e-16 |     1.908e-17 |       0 |     0
+dsha_cp_sat | step4 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          71/71 |     100.00 |      100.00
+cp_sat   |          71/71 |     100.00 |      100.00
+dsha_cp_hybrid |          71/71 |     100.00 |      100.00
+dsha_cp_sat |          71/71 |     100.00 |      100.00
+
+=== Тест: small_002 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_002_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_002_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_002_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_002_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_002_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          23/23 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          15/15 |     100.00 |      100.00 |    1.110e-16 |     1.480e-17 |       0 |     0
+cp_sat   | step3 | supported     |          23/23 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          16/16 |     100.00 |      100.00 |    1.110e-16 |     1.388e-17 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          23/23 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          15/15 |     100.00 |      100.00 |    1.110e-16 |     1.480e-17 |       0 |     0
+dsha_cp_sat | step3 | supported     |          23/23 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          16/16 |     100.00 |      100.00 |    1.110e-16 |     1.388e-17 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          78/78 |     100.00 |      100.00
+cp_sat   |          78/78 |     100.00 |      100.00
+dsha_cp_hybrid |          78/78 |     100.00 |      100.00
+dsha_cp_sat |          78/78 |     100.00 |      100.00
+
+=== Тест: small_003 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_003_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_003_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_003_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_003_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_003_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          27/27 |     100.00 |       70.37 |    3.000e-10 |     5.556e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          27/27 |     100.00 |       70.37 |    3.000e-10 |     5.556e-11 |       0 |     0
+cp_sat   | step4 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          27/27 |     100.00 |       70.37 |    3.000e-10 |     5.556e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          28/28 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          27/27 |     100.00 |       70.37 |    3.000e-10 |     5.556e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          88/88 |     100.00 |       90.91
+cp_sat   |          88/88 |     100.00 |       90.91
+dsha_cp_hybrid |          88/88 |     100.00 |       90.91
+dsha_cp_sat |          88/88 |     100.00 |       90.91
+
+=== Тест: small_004 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_004_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_004_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_004_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_004_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_004_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          38/38 |     100.00 |       86.84 |    1.000e-10 |     1.316e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          16/17 |      94.12 |       35.29 |    5.760e-02 |     1.602e-02 |       1 |     0
+cp_sat   | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          15/15 |     100.00 |      100.00 |    1.110e-16 |     1.480e-17 |       0 |     0
+cp_sat   | step3 | supported     |          38/38 |     100.00 |       86.84 |    1.000e-10 |     1.316e-11 |       0 |     0
+cp_sat   | step4 | supported     |          16/17 |      94.12 |       35.29 |    5.760e-02 |     1.602e-02 |       1 |     0
+dsha_cp_hybrid | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          38/38 |     100.00 |       86.84 |    1.000e-10 |     1.316e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          16/17 |      94.12 |       35.29 |    5.760e-02 |     1.602e-02 |       1 |     0
+dsha_cp_sat | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          15/15 |     100.00 |      100.00 |    1.110e-16 |     1.480e-17 |       0 |     0
+dsha_cp_sat | step3 | supported     |          38/38 |     100.00 |       86.84 |    1.000e-10 |     1.316e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          16/17 |      94.12 |       35.29 |    5.760e-02 |     1.602e-02 |       1 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        105/106 |      99.06 |       84.91
+cp_sat   |        105/106 |      99.06 |       84.91
+dsha_cp_hybrid |        105/106 |      99.06 |       84.91
+dsha_cp_sat |        105/106 |      99.06 |       84.91
+
+=== Тест: small_005 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_005_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_005_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_005_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_005_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_005_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          14/16 |      87.50 |       25.00 |    5.091e-01 |     2.338e-01 |       2 |     0
+cp_sat   | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          14/16 |      87.50 |       25.00 |    5.091e-01 |     2.338e-01 |       2 |     0
+dsha_cp_hybrid | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          14/16 |      87.50 |       25.00 |    5.091e-01 |     2.338e-01 |       2 |     0
+dsha_cp_sat | step1 | supported     |          36/36 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          14/16 |      87.50 |       25.00 |    5.091e-01 |     2.338e-01 |       2 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          93/95 |      97.89 |       87.37
+cp_sat   |          93/95 |      97.89 |       87.37
+dsha_cp_hybrid |          93/95 |      97.89 |       87.37
+dsha_cp_sat |          93/95 |      97.89 |       87.37
+
+=== Тест: small_006 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_006_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_006_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_006_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_006_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_006_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          26/26 |     100.00 |       65.38 |    2.000e-10 |     4.615e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          15/15 |     100.00 |      100.00 |    1.110e-16 |     1.480e-17 |       0 |     0
+cp_sat   | step3 | supported     |          26/26 |     100.00 |       65.38 |    2.000e-10 |     4.615e-11 |       0 |     0
+cp_sat   | step4 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          26/26 |     100.00 |       65.38 |    2.000e-10 |     4.615e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          15/15 |     100.00 |      100.00 |    1.110e-16 |     1.480e-17 |       0 |     0
+dsha_cp_sat | step3 | supported     |          26/26 |     100.00 |       65.38 |    2.000e-10 |     4.615e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          81/81 |     100.00 |       88.89
+cp_sat   |          81/81 |     100.00 |       88.89
+dsha_cp_hybrid |          81/81 |     100.00 |       88.89
+dsha_cp_sat |          81/81 |     100.00 |       88.89
+
+=== Тест: small_007 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\small_007_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\small_007_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\small_007_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\small_007_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\small_007_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          32/32 |     100.00 |       53.12 |    7.000e-10 |     1.094e-10 |       0 |     0
+cp_bitmask | step4 | supported     |          14/17 |      82.35 |       35.29 |    4.307e-01 |     8.468e-02 |       3 |     0
+cp_sat   | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          32/32 |     100.00 |       53.12 |    7.000e-10 |     1.094e-10 |       0 |     0
+cp_sat   | step4 | supported     |          14/17 |      82.35 |       35.29 |    4.307e-01 |     8.468e-02 |       3 |     0
+dsha_cp_hybrid | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          32/32 |     100.00 |       53.12 |    7.000e-10 |     1.094e-10 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          14/17 |      82.35 |       35.29 |    4.307e-01 |     8.468e-02 |       3 |     0
+dsha_cp_sat | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          32/32 |     100.00 |       53.12 |    7.000e-10 |     1.094e-10 |       0 |     0
+dsha_cp_sat | step4 | supported     |          14/17 |      82.35 |       35.29 |    4.307e-01 |     8.468e-02 |       3 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          89/92 |      96.74 |       71.74
+cp_sat   |          89/92 |      96.74 |       71.74
+dsha_cp_hybrid |          89/92 |      96.74 |       71.74
+dsha_cp_sat |          89/92 |      96.74 |       71.74
+
+=== Тест: special_agreement ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\special_agreement_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\special_agreement_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\special_agreement_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\special_agreement_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\special_agreement_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          15/15 |     100.00 |       13.33 |    7.000e-01 |     2.800e-01 |       0 |     0
+cp_sat   | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          30/30 |     100.00 |      100.00 |    2.220e-16 |     1.480e-17 |       0 |     0
+cp_sat   | step4 | supported     |          15/15 |     100.00 |       13.33 |    7.000e-01 |     2.800e-01 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          15/15 |     100.00 |       13.33 |    7.000e-01 |     2.800e-01 |       0 |     0
+dsha_cp_sat | step1 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          14/14 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          30/30 |     100.00 |      100.00 |    2.220e-16 |     1.480e-17 |       0 |     0
+dsha_cp_sat | step4 | supported     |          15/15 |     100.00 |       13.33 |    7.000e-01 |     2.800e-01 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          89/89 |     100.00 |       85.39
+cp_sat   |          89/89 |     100.00 |       85.39
+dsha_cp_hybrid |          89/89 |     100.00 |       85.39
+dsha_cp_sat |          89/89 |     100.00 |       85.39
+
+=== Тест: special_conflict ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\special_conflict_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\special_conflict_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\special_conflict_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\special_conflict_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\special_conflict_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_supported |            0/8 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       8 |     0
+cp_bitmask | step3 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |           9/11 |      81.82 |       27.27 |    9.100e-01 |     4.044e-01 |       2 |     0
+cp_sat   | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_supported |            0/8 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       8 |     0
+cp_sat   | step3 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |           9/11 |      81.82 |       27.27 |    9.100e-01 |     4.044e-01 |       2 |     0
+dsha_cp_hybrid | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_supported |            0/8 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       8 |     0
+dsha_cp_hybrid | step3 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |           9/11 |      81.82 |       27.27 |    9.100e-01 |     4.044e-01 |       2 |     0
+dsha_cp_sat | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_supported |            0/8 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |       8 |     0
+dsha_cp_sat | step3 | supported     |          21/21 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |           9/11 |      81.82 |       27.27 |    9.100e-01 |     4.044e-01 |       2 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          54/56 |      96.43 |       85.71
+cp_sat   |          54/56 |      96.43 |       85.71
+dsha_cp_hybrid |          54/56 |      96.43 |       85.71
+dsha_cp_sat |          54/56 |      96.43 |       85.71
+
+=== Тест: special_diffuse ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\special_diffuse_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\special_diffuse_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\special_diffuse_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\special_diffuse_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\special_diffuse_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          33/33 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          18/19 |      94.74 |       94.74 |    0.000e+00 |     0.000e+00 |       1 |     0
+cp_sat   | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          33/33 |     100.00 |      100.00 |    2.220e-16 |     1.346e-17 |       0 |     0
+cp_sat   | step4 | supported     |          18/19 |      94.74 |       94.74 |    0.000e+00 |     0.000e+00 |       1 |     0
+dsha_cp_hybrid | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          33/33 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          18/19 |      94.74 |       94.74 |    0.000e+00 |     0.000e+00 |       1 |     0
+dsha_cp_sat | step1 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          33/33 |     100.00 |      100.00 |    2.220e-16 |     1.346e-17 |       0 |     0
+dsha_cp_sat | step4 | supported     |          18/19 |      94.74 |       94.74 |    0.000e+00 |     0.000e+00 |       1 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          89/90 |      98.89 |       98.89
+cp_sat   |          89/90 |      98.89 |       98.89
+dsha_cp_hybrid |          89/90 |      98.89 |       98.89
+dsha_cp_sat |          89/90 |      98.89 |       98.89
+
+=== Тест: special_focused ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\special_focused_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\special_focused_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\special_focused_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\special_focused_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\special_focused_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          17/17 |     100.00 |      100.00 |    1.110e-16 |     1.306e-17 |       0 |     0
+cp_sat   | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          24/24 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          17/17 |     100.00 |      100.00 |    1.110e-16 |     1.306e-17 |       0 |     0
+dsha_cp_sat | step3 | supported     |          30/30 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          89/89 |     100.00 |      100.00
+cp_sat   |          89/89 |     100.00 |      100.00
+dsha_cp_hybrid |          89/89 |     100.00 |      100.00
+dsha_cp_sat |          89/89 |     100.00 |      100.00
+
+=== Тест: special_many_sources ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\special_many_sources_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\special_many_sources_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\special_many_sources_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\special_many_sources_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\special_many_sources_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          12/12 |     100.00 |       16.67 |    5.357e-01 |     2.232e-01 |       0 |     0
+cp_sat   | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          12/12 |     100.00 |       16.67 |    5.357e-01 |     2.232e-01 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          12/12 |     100.00 |       16.67 |    5.357e-01 |     2.232e-01 |       0 |     0
+dsha_cp_sat | step1 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          32/32 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          12/12 |     100.00 |       16.67 |    5.357e-01 |     2.232e-01 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          96/96 |     100.00 |       89.58
+cp_sat   |          96/96 |     100.00 |       89.58
+dsha_cp_hybrid |          96/96 |     100.00 |       89.58
+dsha_cp_sat |          96/96 |     100.00 |       89.58
+
+=== Тест: stress_001 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\stress_001_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\stress_001_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\stress_001_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\stress_001_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\stress_001_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |        108/108 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          55/55 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          69/69 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |        108/108 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          55/55 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          69/69 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |        108/108 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          55/55 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          69/69 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |        108/108 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          55/55 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          69/69 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          56/56 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        288/288 |     100.00 |      100.00
+cp_sat   |        288/288 |     100.00 |      100.00
+dsha_cp_hybrid |        288/288 |     100.00 |      100.00
+dsha_cp_sat |        288/288 |     100.00 |      100.00
+
+=== Тест: stress_002 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\stress_002_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\stress_002_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\stress_002_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\stress_002_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\stress_002_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          88/88 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_supported |           0/44 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      44 |     0
+cp_bitmask | step3 | supported     |          59/59 |     100.00 |       45.76 |    5.000e-10 |     7.458e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          45/45 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          88/88 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_supported |           0/44 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      44 |     0
+cp_sat   | step3 | supported     |          59/59 |     100.00 |       45.76 |    5.000e-10 |     7.458e-11 |       0 |     0
+cp_sat   | step4 | supported     |          45/45 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          88/88 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_supported |           0/44 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      44 |     0
+dsha_cp_hybrid | step3 | supported     |          59/59 |     100.00 |       45.76 |    5.000e-10 |     7.458e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          45/45 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          88/88 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_supported |           0/44 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      44 |     0
+dsha_cp_sat | step3 | supported     |          59/59 |     100.00 |       45.76 |    5.000e-10 |     7.458e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          45/45 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        192/192 |     100.00 |       83.33
+cp_sat   |        192/192 |     100.00 |       83.33
+dsha_cp_hybrid |        192/192 |     100.00 |       83.33
+dsha_cp_sat |        192/192 |     100.00 |       83.33
+
+=== Тест: tiny_001 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\tiny_001_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\tiny_001_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\tiny_001_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\tiny_001_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\tiny_001_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          13/13 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          41/41 |     100.00 |      100.00
+cp_sat   |          41/41 |     100.00 |      100.00
+dsha_cp_hybrid |          41/41 |     100.00 |      100.00
+dsha_cp_sat |          41/41 |     100.00 |      100.00
+
+=== Тест: tiny_002 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\tiny_002_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\tiny_002_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\tiny_002_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\tiny_002_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\tiny_002_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |            8/8 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          44/44 |     100.00 |      100.00
+cp_sat   |          44/44 |     100.00 |      100.00
+dsha_cp_hybrid |          44/44 |     100.00 |      100.00
+dsha_cp_sat |          44/44 |     100.00 |      100.00
+
+=== Тест: tiny_003 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\tiny_003_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\tiny_003_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\tiny_003_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\tiny_003_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\tiny_003_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          15/15 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          45/45 |     100.00 |      100.00
+cp_sat   |          45/45 |     100.00 |      100.00
+dsha_cp_hybrid |          45/45 |     100.00 |      100.00
+dsha_cp_sat |          45/45 |     100.00 |      100.00
+
+=== Тест: tiny_004 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\tiny_004_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\tiny_004_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\tiny_004_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\tiny_004_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\tiny_004_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          11/11 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          11/11 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          11/11 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          16/16 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          11/11 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          20/20 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          12/12 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          59/59 |     100.00 |      100.00
+cp_sat   |          59/59 |     100.00 |      100.00
+dsha_cp_hybrid |          59/59 |     100.00 |      100.00
+dsha_cp_sat |          59/59 |     100.00 |      100.00
+
+=== Тест: tiny_005 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\tiny_005_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\tiny_005_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\tiny_005_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\tiny_005_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\tiny_005_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |            9/9 |     100.00 |       22.22 |    8.942e-02 |     3.974e-02 |       0 |     0
+cp_sat   | step1 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |            9/9 |     100.00 |       22.22 |    8.942e-02 |     3.974e-02 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |            9/9 |     100.00 |       22.22 |    8.942e-02 |     3.974e-02 |       0 |     0
+dsha_cp_sat | step1 | supported     |          18/18 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |            9/9 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          17/17 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |            9/9 |     100.00 |       22.22 |    8.942e-02 |     3.974e-02 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |          53/53 |     100.00 |       86.79
+cp_sat   |          53/53 |     100.00 |       86.79
+dsha_cp_hybrid |          53/53 |     100.00 |       86.79
+dsha_cp_sat |          53/53 |     100.00 |       86.79
+
+=== Тест: xlarge_001 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\xlarge_001_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\xlarge_001_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\xlarge_001_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\xlarge_001_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\xlarge_001_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          52/52 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          52/52 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          52/52 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          52/52 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        207/207 |     100.00 |      100.00
+cp_sat   |        207/207 |     100.00 |      100.00
+dsha_cp_hybrid |        207/207 |     100.00 |      100.00
+dsha_cp_sat |        207/207 |     100.00 |      100.00
+
+=== Тест: xlarge_002 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\xlarge_002_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\xlarge_002_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\xlarge_002_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\xlarge_002_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\xlarge_002_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step3 | supported     |          50/50 |     100.00 |       78.00 |    4.000e-10 |     4.000e-11 |       0 |     0
+cp_bitmask | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step3 | supported     |          50/50 |     100.00 |       78.00 |    4.000e-10 |     4.000e-11 |       0 |     0
+cp_sat   | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step3 | supported     |          50/50 |     100.00 |       78.00 |    4.000e-10 |     4.000e-11 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          76/76 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | supported     |          39/39 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step3 | supported     |          50/50 |     100.00 |       78.00 |    4.000e-10 |     4.000e-11 |       0 |     0
+dsha_cp_sat | step4 | supported     |          40/40 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        205/205 |     100.00 |       94.63
+cp_sat   |        205/205 |     100.00 |       94.63
+dsha_cp_hybrid |        205/205 |     100.00 |       94.63
+dsha_cp_sat |        205/205 |     100.00 |       94.63
+
+=== Тест: xlarge_003 ===
+Использованные файлы:
+  - our: results_5_approaches\our\20261223_171657\test_results\xlarge_003_results.json
+  - cp_bitmask: results_5_approaches\cp_bitmask\20261223_172710\test_results\xlarge_003_results.json
+  - cp_sat: results_5_approaches\cp_sat\20261223_173837\test_results\xlarge_003_results.json
+  - dsha_cp_hybrid: results_5_approaches\dsha_cp_hybrid\20261223_175602\test_results\xlarge_003_results.json
+  - dsha_cp_sat: results_5_approaches\dsha_cp_sat\20261223_180711\test_results\xlarge_003_results.json
+
+Сравнение с эталоном:
+library  | stage | support       | compared/total | compared_% | identical_% | max_abs_diff | mean_abs_diff | missing | extra
+---------+-------+---------------+----------------+------------+-------------+--------------+---------------+---------+------
+cp_bitmask | step1 | supported     |          68/68 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step2 | not_supported |           0/34 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      34 |     0
+cp_bitmask | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_bitmask | step4 | supported     |          35/35 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step1 | supported     |          68/68 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step2 | not_supported |           0/34 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      34 |     0
+cp_sat   | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+cp_sat   | step4 | supported     |          35/35 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step1 | supported     |          68/68 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step2 | not_supported |           0/34 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      34 |     0
+dsha_cp_hybrid | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_hybrid | step4 | supported     |          35/35 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step1 | supported     |          68/68 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step2 | not_supported |           0/34 |       0.00 |        0.00 |    0.000e+00 |     0.000e+00 |      34 |     0
+dsha_cp_sat | step3 | supported     |          49/49 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+dsha_cp_sat | step4 | supported     |          35/35 |     100.00 |      100.00 |    0.000e+00 |     0.000e+00 |       0 |     0
+
+Итог по тесту (все этапы):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |        152/152 |     100.00 |      100.00
+cp_sat   |        152/152 |     100.00 |      100.00
+dsha_cp_hybrid |        152/152 |     100.00 |      100.00
+dsha_cp_sat |        152/152 |     100.00 |      100.00
+
+=== Общий итог по всем тестам ===
+
+По этапам:
+library  | stage | support       | compared/total | compared_% | identical_%
+---------+-------+---------------+----------------+------------+------------
+cp_bitmask | step1 | supported     |      1448/1448 |     100.00 |      100.00
+cp_bitmask | step2 | supported     |        470/470 |     100.00 |      100.00
+cp_bitmask | step3 | supported     |      1115/1115 |     100.00 |       85.47
+cp_bitmask | step4 | supported     |        687/711 |      96.62 |       75.11
+cp_sat   | step1 | supported     |      1448/1448 |     100.00 |      100.00
+cp_sat   | step2 | supported     |        470/470 |     100.00 |      100.00
+cp_sat   | step3 | supported     |      1115/1115 |     100.00 |       85.47
+cp_sat   | step4 | supported     |        687/711 |      96.62 |       75.11
+dsha_cp_hybrid | step1 | supported     |      1448/1448 |     100.00 |      100.00
+dsha_cp_hybrid | step2 | supported     |        470/470 |     100.00 |      100.00
+dsha_cp_hybrid | step3 | supported     |      1115/1115 |     100.00 |       85.47
+dsha_cp_hybrid | step4 | supported     |        687/711 |      96.62 |       75.11
+dsha_cp_sat | step1 | supported     |      1448/1448 |     100.00 |      100.00
+dsha_cp_sat | step2 | supported     |        470/470 |     100.00 |      100.00
+dsha_cp_sat | step3 | supported     |      1115/1115 |     100.00 |       85.47
+dsha_cp_sat | step4 | supported     |        687/711 |      96.62 |       75.11
+
+По библиотекам (все этапы, все тесты):
+library  | compared/total | compared_% | identical_%
+---------+----------------+------------+------------
+cp_bitmask |      3720/3744 |      99.36 |       90.95
+cp_sat   |      3720/3744 |      99.36 |       90.95
+dsha_cp_hybrid |      3720/3744 |      99.36 |       90.95
+dsha_cp_sat |      3720/3744 |      99.36 |       90.95

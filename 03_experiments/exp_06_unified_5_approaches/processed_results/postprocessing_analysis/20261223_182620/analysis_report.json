@@ -1,0 +1,1609 @@
+{
+  "meta": {
+    "generated_at": "20261223_182620",
+    "base_dir": "results_5_approaches",
+    "libraries": [
+      "our",
+      "cp_bitmask",
+      "cp_sat",
+      "dsha_cp_hybrid",
+      "dsha_cp_sat"
+    ],
+    "reference": "our",
+    "top_lines_per_stage": 5,
+    "path_filter": "library_only",
+    "source_runs": {
+      "our": "results_5_approaches\\our\\20261223_171657",
+      "cp_bitmask": "results_5_approaches\\cp_bitmask\\20261223_172710",
+      "cp_sat": "results_5_approaches\\cp_sat\\20261223_173837",
+      "dsha_cp_hybrid": "results_5_approaches\\dsha_cp_hybrid\\20261223_175602",
+      "dsha_cp_sat": "results_5_approaches\\dsha_cp_sat\\20261223_180711"
+    },
+    "support_source": "derived_from_test_results:results_5_approaches\\our\\20261223_171657"
+  },
+  "stage_support": {
+    "our": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true
+    },
+    "cp_bitmask": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true
+    },
+    "cp_sat": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true
+    },
+    "dsha_cp_hybrid": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true
+    },
+    "dsha_cp_sat": {
+      "step1": true,
+      "step2": true,
+      "step3": true,
+      "step4": true
+    }
+  },
+  "stage_timings": [
+    {
+      "library": "cp_bitmask",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 722.340275,
+      "std_total_ms": 425.371993,
+      "mean_per_repeat_ms": 240.780092,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.222684
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 434.107006,
+      "std_total_ms": 332.241961,
+      "mean_per_repeat_ms": 144.702335,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.988235
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 1139.954884,
+      "std_total_ms": 456.805346,
+      "mean_per_repeat_ms": 379.984961,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.712131
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 611.539497,
+      "std_total_ms": 284.586246,
+      "mean_per_repeat_ms": 203.846499,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.834336
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 726.797787,
+      "std_total_ms": 428.072773,
+      "mean_per_repeat_ms": 242.265929,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.215185
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 1676.778634,
+      "std_total_ms": 884.277471,
+      "mean_per_repeat_ms": 558.926211,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.255848
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 3367.694753,
+      "std_total_ms": 1047.166181,
+      "mean_per_repeat_ms": 1122.564918,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.241054
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 2130.826553,
+      "std_total_ms": 712.224264,
+      "mean_per_repeat_ms": 710.275518,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.239451
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 877.401903,
+      "std_total_ms": 506.275186,
+      "mean_per_repeat_ms": 292.467301,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.006601
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 357.913659,
+      "std_total_ms": 254.209902,
+      "mean_per_repeat_ms": 119.304553,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.198612
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 842.880706,
+      "std_total_ms": 343.830422,
+      "mean_per_repeat_ms": 280.960235,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.963122
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 541.164581,
+      "std_total_ms": 231.358294,
+      "mean_per_repeat_ms": 180.388194,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.942836
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 830.737891,
+      "std_total_ms": 480.191736,
+      "mean_per_repeat_ms": 276.91263,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.063144
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 1694.094031,
+      "std_total_ms": 922.595312,
+      "mean_per_repeat_ms": 564.69801,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.253232
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 3198.986531,
+      "std_total_ms": 926.68792,
+      "mean_per_repeat_ms": 1066.328844,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.253767
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 2154.986166,
+      "std_total_ms": 699.547817,
+      "mean_per_repeat_ms": 718.328722,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 0.236767
+    },
+    {
+      "library": "our",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 883.193984,
+      "std_total_ms": 547.731681,
+      "mean_per_repeat_ms": 294.397995,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 428.999647,
+      "std_total_ms": 217.732332,
+      "mean_per_repeat_ms": 142.999882,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 811.797128,
+      "std_total_ms": 375.237827,
+      "mean_per_repeat_ms": 270.599043,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_total_ms": 510.229491,
+      "std_total_ms": 259.255507,
+      "mean_per_repeat_ms": 170.076497,
+      "mean_step_repeat_count": 3,
+      "source_profiler": "cpu",
+      "speedup_vs_reference": 1.0
+    }
+  ],
+  "memory_ratio_vs_reference": {
+    "cp_bitmask": {
+      "step1": 0.9854762219887568,
+      "step2": 1.3730683522691183,
+      "step3": 1.1362296926859066,
+      "step4": 1.3900348653069088
+    },
+    "cp_sat": {
+      "step1": 0.9905267852168294,
+      "step2": 1.7699545301306177,
+      "step3": 1.436224577303953,
+      "step4": 1.779051590046339
+    },
+    "dsha_cp_hybrid": {
+      "step1": 1.011616248407594,
+      "step2": 1.0334472485998594,
+      "step3": 1.0488049565042081,
+      "step4": 1.0986888436430078
+    },
+    "dsha_cp_sat": {
+      "step1": 1.0140000089332248,
+      "step2": 1.8243340420835035,
+      "step3": 1.4735748395425043,
+      "step4": 1.8533342858781976
+    },
+    "our": {
+      "step1": 1.0,
+      "step2": 1.0,
+      "step3": 1.0,
+      "step4": 1.0
+    }
+  },
+  "profiler_durations": [
+    {
+      "library": "cp_bitmask",
+      "profiler": "cpu",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 722.340275,
+      "std_duration_ms": 425.371993
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "cpu",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 434.107006,
+      "std_duration_ms": 332.241961
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "cpu",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 1139.954884,
+      "std_duration_ms": 456.805346
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "cpu",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 611.539497,
+      "std_duration_ms": 284.586246
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "line",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3840.231903,
+      "std_duration_ms": 623.219271
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "line",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4800.577862,
+      "std_duration_ms": 1201.416952
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "line",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 6937.851034,
+      "std_duration_ms": 614.533004
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "line",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 5615.756397,
+      "std_duration_ms": 473.117604
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "memory",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 1997.635425,
+      "std_duration_ms": 457.066063
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "memory",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2042.739375,
+      "std_duration_ms": 584.029465
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "memory",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3147.713637,
+      "std_duration_ms": 452.864037
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "memory",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2481.750841,
+      "std_duration_ms": 285.436161
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "scalene",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "scalene",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "scalene",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_bitmask",
+      "profiler": "scalene",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "cpu",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 726.797787,
+      "std_duration_ms": 428.072773
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "cpu",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 1676.778634,
+      "std_duration_ms": 884.277471
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "cpu",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3367.694753,
+      "std_duration_ms": 1047.166181
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "cpu",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2130.826553,
+      "std_duration_ms": 712.224264
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "line",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3926.866369,
+      "std_duration_ms": 733.559155
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "line",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 7962.215153,
+      "std_duration_ms": 1923.930757
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "line",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 11355.579428,
+      "std_duration_ms": 1886.675146
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "line",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 9100.019738,
+      "std_duration_ms": 1263.810567
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "memory",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2016.592875,
+      "std_duration_ms": 464.406194
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "memory",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3853.351809,
+      "std_duration_ms": 1214.162473
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "memory",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 6014.562506,
+      "std_duration_ms": 1194.315226
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "memory",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4593.022012,
+      "std_duration_ms": 893.032275
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "scalene",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "scalene",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "scalene",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "profiler": "scalene",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "cpu",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 877.401903,
+      "std_duration_ms": 506.275186
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "cpu",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 357.913659,
+      "std_duration_ms": 254.209902
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "cpu",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 842.880706,
+      "std_duration_ms": 343.830422
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "cpu",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 541.164581,
+      "std_duration_ms": 231.358294
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "line",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4290.656334,
+      "std_duration_ms": 841.314669
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "line",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4442.421872,
+      "std_duration_ms": 1239.111399
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "line",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 6466.683584,
+      "std_duration_ms": 966.795378
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "line",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 5436.131628,
+      "std_duration_ms": 798.006157
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "memory",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2259.286941,
+      "std_duration_ms": 570.63422
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "memory",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 1908.657028,
+      "std_duration_ms": 555.755618
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "memory",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2856.083209,
+      "std_duration_ms": 508.390755
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "memory",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2410.256478,
+      "std_duration_ms": 373.871153
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "scalene",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "scalene",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "scalene",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "profiler": "scalene",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "cpu",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 830.737891,
+      "std_duration_ms": 480.191736
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "cpu",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 1694.094031,
+      "std_duration_ms": 922.595312
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "cpu",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3198.986531,
+      "std_duration_ms": 926.68792
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "cpu",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2154.986166,
+      "std_duration_ms": 699.547817
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "line",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4100.287672,
+      "std_duration_ms": 698.773103
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "line",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 8041.494619,
+      "std_duration_ms": 1978.197203
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "line",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 11191.925787,
+      "std_duration_ms": 983.743908
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "line",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 9173.848472,
+      "std_duration_ms": 1069.968639
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "memory",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2144.270887,
+      "std_duration_ms": 488.950064
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "memory",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 3866.901156,
+      "std_duration_ms": 1238.380237
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "memory",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 5794.9111,
+      "std_duration_ms": 922.590007
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "memory",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4557.958378,
+      "std_duration_ms": 751.183784
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "scalene",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "scalene",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "scalene",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "profiler": "scalene",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "our",
+      "profiler": "cpu",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 883.193984,
+      "std_duration_ms": 547.731681
+    },
+    {
+      "library": "our",
+      "profiler": "cpu",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 428.999647,
+      "std_duration_ms": 217.732332
+    },
+    {
+      "library": "our",
+      "profiler": "cpu",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 811.797128,
+      "std_duration_ms": 375.237827
+    },
+    {
+      "library": "our",
+      "profiler": "cpu",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 510.229491,
+      "std_duration_ms": 259.255507
+    },
+    {
+      "library": "our",
+      "profiler": "line",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4243.877928,
+      "std_duration_ms": 845.610165
+    },
+    {
+      "library": "our",
+      "profiler": "line",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4208.101456,
+      "std_duration_ms": 420.760596
+    },
+    {
+      "library": "our",
+      "profiler": "line",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 5696.020072,
+      "std_duration_ms": 839.184193
+    },
+    {
+      "library": "our",
+      "profiler": "line",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 4697.342616,
+      "std_duration_ms": 689.690546
+    },
+    {
+      "library": "our",
+      "profiler": "memory",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2256.969187,
+      "std_duration_ms": 618.27491
+    },
+    {
+      "library": "our",
+      "profiler": "memory",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 1891.571016,
+      "std_duration_ms": 276.641191
+    },
+    {
+      "library": "our",
+      "profiler": "memory",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2580.340759,
+      "std_duration_ms": 517.736642
+    },
+    {
+      "library": "our",
+      "profiler": "memory",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_duration_ms": 2108.931178,
+      "std_duration_ms": 379.832653
+    },
+    {
+      "library": "our",
+      "profiler": "scalene",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "our",
+      "profiler": "scalene",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "our",
+      "profiler": "scalene",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    },
+    {
+      "library": "our",
+      "profiler": "scalene",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_duration_ms": 0.0,
+      "std_duration_ms": 0.0
+    }
+  ],
+  "memory_summary": [
+    {
+      "library": "cp_bitmask",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.124931,
+      "max_peak_mb": 0.256267,
+      "memory_ratio_vs_reference": 0.985476
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.184256,
+      "max_peak_mb": 0.243609,
+      "memory_ratio_vs_reference": 1.373068
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.22507,
+      "max_peak_mb": 0.278136,
+      "memory_ratio_vs_reference": 1.13623
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.191356,
+      "max_peak_mb": 0.227118,
+      "memory_ratio_vs_reference": 1.390035
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.125572,
+      "max_peak_mb": 0.25615,
+      "memory_ratio_vs_reference": 0.990527
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.237515,
+      "max_peak_mb": 0.38324,
+      "memory_ratio_vs_reference": 1.769955
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.284494,
+      "max_peak_mb": 0.352352,
+      "memory_ratio_vs_reference": 1.436225
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.24491,
+      "max_peak_mb": 0.284948,
+      "memory_ratio_vs_reference": 1.779052
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.128245,
+      "max_peak_mb": 0.262252,
+      "memory_ratio_vs_reference": 1.011616
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.138681,
+      "max_peak_mb": 0.188215,
+      "memory_ratio_vs_reference": 1.033447
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.207752,
+      "max_peak_mb": 0.233777,
+      "memory_ratio_vs_reference": 1.048805
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.151249,
+      "max_peak_mb": 0.159066,
+      "memory_ratio_vs_reference": 1.098689
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.128547,
+      "max_peak_mb": 0.262254,
+      "memory_ratio_vs_reference": 1.014
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.244812,
+      "max_peak_mb": 0.387953,
+      "memory_ratio_vs_reference": 1.824334
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.291893,
+      "max_peak_mb": 0.330227,
+      "memory_ratio_vs_reference": 1.473575
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.255136,
+      "max_peak_mb": 0.313897,
+      "memory_ratio_vs_reference": 1.853334
+    },
+    {
+      "library": "our",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.126773,
+      "max_peak_mb": 0.262333,
+      "memory_ratio_vs_reference": 1.0
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.134193,
+      "max_peak_mb": 0.157092,
+      "memory_ratio_vs_reference": 1.0
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.198085,
+      "max_peak_mb": 0.225206,
+      "memory_ratio_vs_reference": 1.0
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 32,
+      "mean_peak_mb": 0.137663,
+      "max_peak_mb": 0.158162,
+      "memory_ratio_vs_reference": 1.0
+    }
+  ],
+  "line_bottlenecks": [
+    {
+      "library": "our",
+      "stage": "step1",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 46,
+      "total_time_s": 4.663102,
+      "hits": 14583,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step1",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 41,
+      "total_time_s": 4.449073,
+      "hits": 14130,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step1",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 15,
+      "total_time_s": 0.51629,
+      "hits": 3714,
+      "code": "self.frame = frame_of_discernment"
+    },
+    {
+      "library": "our",
+      "stage": "step1",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 14,
+      "total_time_s": 0.153276,
+      "hits": 1278,
+      "code": "def __init__(self, frame_of_discernment: Set[str]):"
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 46,
+      "total_time_s": 1.349446,
+      "hits": 4254,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 41,
+      "total_time_s": 1.328857,
+      "hits": 4188,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 15,
+      "total_time_s": 0.140225,
+      "hits": 993,
+      "code": "self.frame = frame_of_discernment"
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 61,
+      "total_time_s": 0.085209,
+      "hits": 606,
+      "code": "for s2, m2 in bpa2.items():"
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 52,
+      "total_time_s": 0.08489,
+      "hits": 606,
+      "code": "for s2, m2 in bpa2.items():"
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 46,
+      "total_time_s": 4.136516,
+      "hits": 11121,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 41,
+      "total_time_s": 3.610982,
+      "hits": 9900,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 61,
+      "total_time_s": 0.40944,
+      "hits": 2265,
+      "code": "for s2, m2 in bpa2.items():"
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 52,
+      "total_time_s": 0.403442,
+      "hits": 2265,
+      "code": "for s2, m2 in bpa2.items():"
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 53,
+      "total_time_s": 0.285055,
+      "hits": 1584,
+      "code": "if s1.isdisjoint(s2):"
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 46,
+      "total_time_s": 2.538661,
+      "hits": 6858,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and not subset.isdisjoint(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 41,
+      "total_time_s": 2.13077,
+      "hits": 5976,
+      "code": "return sum(mass for subset, mass in bpa.items() if subset and subset.issubset(event_fs))"
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 15,
+      "total_time_s": 0.149426,
+      "hits": 918,
+      "code": "self.frame = frame_of_discernment"
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 107,
+      "total_time_s": 0.144156,
+      "hits": 945,
+      "code": "for s2, m2 in bpa2.items():"
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "profiler": "line",
+      "filename": "src/core/dempster_core.py",
+      "line": 108,
+      "total_time_s": 0.079104,
+      "hits": 519,
+      "code": "intersection = s1 & s2"
+    }
+  ],
+  "scalene_stage_summary": [
+    {
+      "library": "cp_bitmask",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_bitmask",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "cp_sat",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_hybrid",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "dsha_cp_sat",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "our",
+      "stage": "step1",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "our",
+      "stage": "step2",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "our",
+      "stage": "step3",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    },
+    {
+      "library": "our",
+      "stage": "step4",
+      "supported": true,
+      "sample_count": 0,
+      "mean_elapsed_ms": 0.0,
+      "mean_max_footprint_mb": 0.0,
+      "mean_filtered_cpu_percent": 0.0
+    }
+  ],
+  "scalene_hotspots": []
+}
