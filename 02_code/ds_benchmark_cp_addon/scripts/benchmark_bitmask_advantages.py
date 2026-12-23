@@ -2,16 +2,6 @@
 """
 Бенчмарк сценариев, демонстрирующих реальные преимущества BitmaskCPEngine (cp_bitmask)
 перед попарным frozenset (our / DSha), наивным Generate & Test и OR-Tools CP-SAT.
-
-Особенности:
-  - Замеряется ПОЛНЫЙ цикл (включая кодирование frozenset -> int bitmask и обратно).
-  - Проверяется численная точность (max |Δm|) относительно эталона.
-  - Включён контрольный плотный кейс (2 источника), чтобы честно показать
-    границу применимости, где попарный frozenset остаётся быстрее.
-
-Запуск из корня DS-Benchmark:
-    python scripts/benchmark_bitmask_advantages.py
-    python scripts/benchmark_bitmask_advantages.py --repeats 5 --save bitmask_results.json
 """
 
 from __future__ import annotations
