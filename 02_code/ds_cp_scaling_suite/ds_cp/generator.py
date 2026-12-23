@@ -1,4 +1,4 @@
-"""Reproducible synthetic test generator for Dempster-Shafer benchmarks."""
+"""Воспроизводимый генератор синтетических тестов для бенчмарков теории Демпстера — Шейфера."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from .types import FocalSet, MassFunction
 
 @dataclass
 class BenchmarkCase:
-    """A reproducible synthetic test case for Dempster-Shafer evaluation."""
+    """Воспроизводимый синтетический тестовый пример для оценки алгоритмов теории Демпстера — Шейфера."""
 
     universe: FocalSet
     mass_functions: List[MassFunction]
@@ -29,24 +29,24 @@ def generate_benchmark_case(
     include_ignorance: bool = False,
     seed: int = 42,
 ) -> BenchmarkCase:
-    """Generate random mass functions over U = {1..universe_size}.
+    """Сгенерировать случайные функции масс на универсуме U = {1..universe_size}.
 
-    Parameters
+    Параметры
     ----------
     universe_size : int
-        Cardinality |U| (Kaltsounidis & Karali default: 20).
+        Мощность универсума |U| (по умолчанию в Kaltsounidis & Karali: 20).
     num_masses : int
-        Number of independent evidence sources n.
+        Количество независимых источников свидетельств n.
     focal_count : int
-        Number of focal elements q per mass function.
+        Количество фокальных элементов q в каждой функции масс.
     focal_size_range : tuple[int, int]
-        Min and max cardinality of generated focal sets (controls sparsity vs density).
+        Минимальная и максимальная мощность генерируемых фокальных множеств (задаёт разреженность/плотность).
     ensure_consistent : bool
-        If True, guarantees at least one shared element across sources so K < 1.
+        Если True, гарантирует наличие хотя бы одного общего элемента во всех источниках, чтобы K < 1.
     include_ignorance : bool
-        If True, includes the full universe U as one focal element (useful for K=0 tests).
+        Если True, включает полный универсум U в качестве одного из фокальных элементов (полезно для тестов с K=0).
     seed : int
-        Random seed for reproducibility.
+        Начальное значение генератора случайных чисел (seed) для воспроизводимости.
     """
     rng = random.Random(seed)
     elements = list(range(1, universe_size + 1))
@@ -66,7 +66,7 @@ def generate_benchmark_case(
             focal_sets.append(universe)
             seen.add(universe)
 
-        # Optionally anchor the first focal set so K < 1 is guaranteed
+        # Опционально привязываем первый фокальный элемент к опорному, чтобы гарантировать K < 1
         if anchor is not None and len(focal_sets) < focal_count:
             sz = rng.randint(min_sz, max_sz)
             others = rng.sample([e for e in elements if e != anchor], sz - 1)
@@ -83,7 +83,7 @@ def generate_benchmark_case(
                 focal_sets.append(fs)
                 seen.add(fs)
 
-        # Generate Dirichlet-like random weights summing to 1.0
+        # Генерируем случайные веса (подобно распределению Дирихле), суммирующиеся в 1.0
         raw_weights = [rng.random() + 0.05 for _ in focal_sets]
         w_sum = sum(raw_weights)
         mass: MassFunction = {fs: w / w_sum for fs, w in zip(focal_sets, raw_weights)}
