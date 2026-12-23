@@ -1,10 +1,10 @@
-"""Baseline Dempster-Shafer engines: Generate-and-Test and Pairwise Set Combination.
+"""Базовые движки теории Демпстера — Шейфера: Generate-and-Test и попарное комбинирование множеств.
 
-Implements:
-- GenerateAndTestEngine: n-ary Cartesian enumeration of focal elements (Kaltsounidis & Karali baseline).
-- PairwiseSetEngine: sequential pairwise combination using Python frozenset intersections
-  (typical pattern in DSha / pyds / dstz / dstpy).
-- Exact belief() and plausibility() functions.
+Реализует:
+- GenerateAndTestEngine: n-арный декартов перебор фокальных элементов.
+- PairwiseSetEngine: последовательное попарное комбинирование через пересечения Python frozenset
+  (типичный паттерн в DSha / pyds / dstz / dstpy).
+- Точные функции belief() и plausibility().
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from .types import FocalSet, MassFunction
 
 @dataclass
 class CombinationStats:
-    """Execution telemetry for combination algorithms."""
+    """Телеметрия выполнения алгоритмов комбинирования."""
 
     evaluated_combinations: int = 0
     non_empty_intersections: int = 0
@@ -26,14 +26,14 @@ class CombinationStats:
 
 
 def belief(mass: MassFunction, target: FocalSet) -> float:
-    """Compute Bel(A) = sum_{B subseteq A, B != empty} m(B)."""
+    """Вычислить Bel(A) = sum_{B subseteq A, B != empty} m(B)."""
     if not target:
         return 0.0
     return sum(v for b, v in mass.items() if b and b.issubset(target))
 
 
 def plausibility(mass: MassFunction, target: FocalSet) -> float:
-    """Compute Pl(A) = sum_{B intersect A != empty} m(B)."""
+    """Вычислить Pl(A) = sum_{B intersect A != empty} m(B)."""
     if not target:
         return 0.0
     return sum(v for b, v in mass.items() if b and not b.isdisjoint(target))
@@ -45,7 +45,7 @@ def _finalize_rule(
     rule: str,
     universe: FocalSet,
 ) -> MassFunction:
-    """Apply Dempster normalization or Yager conflict reassignment."""
+    """Применить нормализацию Демпстера или перераспределение конфликта по Ягеру."""
     if rule == "dempster":
         denom = 1.0 - conflict_k
         if denom <= 1e-15:
@@ -64,7 +64,7 @@ def _finalize_rule(
 
 
 class GenerateAndTestEngine:
-    """Exact n-ary generate-and-test engine (Kaltsounidis & Karali baseline)."""
+    """Точный n-арный движок перебора Generate-and-Test (базовый метод Kaltsounidis & Karali)."""
 
     def combine(
         self,
@@ -124,7 +124,7 @@ class GenerateAndTestEngine:
         target: FocalSet,
         conflict_k: float = 0.0,
     ) -> Tuple[float, CombinationStats]:
-        """Compute Bel(target) via n-ary generate-and-test assuming known K (e.g., K=0)."""
+        """Вычислить Bel(target) с помощью n-арного перебора Generate-and-Test при известном K (например, K=0)."""
         items_list = [
             [(fs, v) for fs, v in m.items() if fs and v > 0.0]
             for m in mass_functions
@@ -154,7 +154,7 @@ class GenerateAndTestEngine:
 
 
 class PairwiseSetEngine:
-    """Sequential pairwise combination using frozenset intersections (DSha-style baseline)."""
+    """Последовательное попарное комбинирование с использованием пересечений frozenset (базовый метод в стиле DSha)."""
 
     def combine(
         self,
@@ -178,9 +178,7 @@ class PairwiseSetEngine:
                     all_elems.update(fs)
             universe = frozenset(all_elems)
 
-        # Note: Yager's rule is NOT associative under pairwise reassignment of K to U.
-        # For exact n-ary Yager, we accumulate unnormalized conjunctive masses pairwise
-        # and assign total conflict K = 1 - sum(m_conj) to U at the end.
+        
         current: Dict[FocalSet, float] = {
             fs: v for fs, v in mass_functions[0].items() if fs and v > 0.0
         }
