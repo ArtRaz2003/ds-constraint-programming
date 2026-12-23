@@ -1,13 +1,4 @@
-"""Constraint Programming engines for Dempster-Shafer Theory.
-
-Provides two CP implementations of the constrain-and-generate paradigm:
-1. OrToolsCPEngine: General-purpose Constraint Programming using Google OR-Tools CP-SAT.
-   Models focal element selection and set intersections via Boolean constraints and
-   enumerates only valid (non-empty / target-constrained) combinations.
-2. BitmaskCPEngine: Specialized finite-set constraint propagation engine using integer
-   bitmasks, domain filtering, and fail-fast search to eliminate both empty intersections
-   and Python set/frozenset overhead (addressing Parkhomenko et al., 2026 bottleneck).
-"""
+"""Движки на основе программирования в ограничениях (CP) для теории Демпстера — Шейфера."""
 
 from __future__ import annotations
 
@@ -20,7 +11,7 @@ from .types import FocalSet, MassFunction, build_universe_index
 
 
 class _JointMassSolutionCallback(cp_model.CpSolverSolutionCallback):
-    """Collects valid non-empty focal combinations from CP-SAT."""
+    """Собирает допустимые непустые комбинации фокальных элементов из CP-SAT."""
 
     def __init__(
         self,
@@ -58,7 +49,7 @@ class _JointMassSolutionCallback(cp_model.CpSolverSolutionCallback):
 
 
 class _TargetQuerySolutionCallback(cp_model.CpSolverSolutionCallback):
-    """Accumulates mass sum for direct Bel(A) or Pl(A) queries."""
+    """Накапливает сумму масс для прямых запросов Bel(A) или Pl(A)."""
 
     def __init__(
         self,
@@ -83,7 +74,7 @@ class _TargetQuerySolutionCallback(cp_model.CpSolverSolutionCallback):
 
 
 class OrToolsCPEngine:
-    """Constraint Programming engine powered by Google OR-Tools CP-SAT."""
+    """Движок программирования в ограничениях на базе Google OR-Tools CP-SAT."""
 
     def _build_model(
         self,
@@ -100,7 +91,7 @@ class OrToolsCPEngine:
         FocalSet,
         bool,
     ]:
-        """Build CP-SAT model encoding focal selection and exact intersection constraints."""
+        """Построить модель CP-SAT, кодирующую выбор фокальных элементов и точные ограничения пересечения."""
         universe_ordered, elem_to_idx = build_universe_index(mass_functions, universe)
         full_universe = frozenset(universe_ordered)
         n = len(mass_functions)
@@ -124,8 +115,8 @@ class OrToolsCPEngine:
             focal_sets_idx.append(row_sets)
             focal_masses.append(row_masses)
 
-        # Determine which universe elements can possibly appear in an intersection
-        # (element u must be present in at least one focal set of EVERY mass function)
+        # Определяем, какие элементы универсума потенциально могут попасть в пересечение
+        # (элемент u должен присутствовать хотя бы в одном фокальном элементе КАЖДОЙ функции масс)
         possible_u: List[int] = []
         support_by_u: Dict[int, List[List[cp_model.IntVar]]] = {}
         for u_idx in range(len(universe_ordered)):
@@ -153,16 +144,16 @@ class OrToolsCPEngine:
             y_u = model.NewBoolVar(f"y_{u_idx}")
             y_vars[u_idx] = y_u
             per_source = support_by_u[u_idx]
-            # y_u <= sum(b_{i,j} for j containing u) for each source i
+            # y_u <= sum(b_{i,j} по всем j, содержащим u) для каждого источника i
             source_sums = [sum(vars_i) for vars_i in per_source]
             for s_expr in source_sums:
                 model.Add(y_u <= s_expr)
-            # y_u >= sum_i(source_sums[i]) - (n - 1) ensures exact equivalence:
-            # y_u == 1 iff every source selects a focal set containing u
+            # y_u >= sum_i(source_sums[i]) - (n - 1) гарантирует точную эквивалентность:
+            # y_u == 1 тогда и только тогда, когда каждый источник выбирает фокальный элемент, содержащий u
             model.Add(y_u >= sum(source_sums) - (n - 1))
 
         if subset_target is not None:
-            # Bel(A): intersection must be non-empty AND subset of A
+            # Bel(A): пересечение должно быть непустым И подмножеством A
             target_idx = {elem_to_idx[e] for e in subset_target if e in elem_to_idx}
             in_target_y = [y_vars[u] for u in possible_u if u in target_idx]
             if not in_target_y:
@@ -172,14 +163,14 @@ class OrToolsCPEngine:
                     model.Add(y_vars[u] == 0)
             model.Add(sum(in_target_y) >= 1)
         elif intersect_target is not None:
-            # Pl(A): intersection must intersect A (implies non-empty)
+            # Pl(A): пересечение должно пересекаться с A (автоматически означает непустоту)
             target_idx = {elem_to_idx[e] for e in intersect_target if e in elem_to_idx}
             in_target_y = [y_vars[u] for u in possible_u if u in target_idx]
             if not in_target_y:
                 return model, choice_vars, y_vars, focal_masses, universe_ordered, full_universe, False
             model.Add(sum(in_target_y) >= 1)
         else:
-            # Joint mass: intersection must be non-empty
+            # Объединённая масса: пересечение должно быть непустым
             model.Add(sum(y_vars.values()) >= 1)
 
         return model, choice_vars, y_vars, focal_masses, universe_ordered, full_universe, True
@@ -213,7 +204,7 @@ class OrToolsCPEngine:
 
         solver = cp_model.CpSolver()
         solver.parameters.enumerate_all_solutions = True
-        solver.parameters.num_search_workers = 1  # required for enumerate_all_solutions
+        solver.parameters.num_search_workers = 1  # обязательно для enumerate_all_solutions
 
         callback = _JointMassSolutionCallback(
             choice_vars=choice_vars,
@@ -238,7 +229,7 @@ class OrToolsCPEngine:
         conflict_k: float = 0.0,
         universe: FocalSet | None = None,
     ) -> Tuple[float, CombinationStats]:
-        """Compute Bel(target) directly with CP constraints without enumerating unrelated sets."""
+        """Вычислить Bel(target) напрямую с помощью CP-ограничений без перебора нерелевантных множеств."""
         denom = 1.0 - conflict_k
         if denom <= 1e-15:
             raise ValueError("Total conflict (K = 1): belief is undefined.")
@@ -269,7 +260,7 @@ class OrToolsCPEngine:
         conflict_k: float = 0.0,
         universe: FocalSet | None = None,
     ) -> Tuple[float, CombinationStats]:
-        """Compute Pl(target) directly with CP constraints."""
+        """Вычислить Pl(target) напрямую с помощью CP-ограничений."""
         denom = 1.0 - conflict_k
         if denom <= 1e-15:
             raise ValueError("Total conflict (K = 1): plausibility is undefined.")
@@ -295,15 +286,15 @@ class OrToolsCPEngine:
 
 
 class BitmaskCPEngine:
-    """Specialized Constraint Propagation engine using integer bitmasks.
+    """Специализированный движок распространения ограничений на целочисленных битовых масках.
 
-    Combines the constrain-and-generate principle of Kaltsounidis & Karali (2020)
-    with bitmask set encoding to eliminate Python frozenset overhead identified
-    in Parkhomenko et al. (2026):
-    - Each focal element is encoded as an int bitmask.
-    - Domain propagation computes suffix unions (upper bounds on remaining sources)
-      and orders sources by minimum domain size / tightest union (fail-first heuristic).
-    - Any branch where `current_intersection & suffix_union[depth] == 0` is pruned immediately.
+    Объединяет принцип «сначала ограничение — затем генерация» (Kaltsounidis & Karali, 2020)
+    с битовым кодированием множеств для устранения накладных расходов Python frozenset,
+    выявленных в Parkhomenko et al. (2026):
+- Каждый фокальный элемент кодируется как целочисленная битовая маска int.
+- Распространение ограничений по доменам вычисляет суффиксные объединения (верхние границы для оставшихся источников)
+      и упорядочивает источники по минимальному размеру домена и наиболее узкому объединению (эвристика fail-first).
+- Любая ветвь, для которой `current_intersection & suffix_union[depth] == 0`, отсекается немедленно.
     """
 
     @staticmethod
@@ -356,7 +347,7 @@ class BitmaskCPEngine:
             mass_functions, universe=universe
         )
 
-        # Global arc-consistency bound: only elements present in every source's union can survive
+        # Глобальная граница дуговой согласованности: сохраниться могут только элементы, присутствующие в объединении каждого источника
         global_bound = (1 << len(universe_ordered)) - 1
         unions: List[int] = []
         for row in encoded:
@@ -370,7 +361,7 @@ class BitmaskCPEngine:
             result = _finalize_rule({}, 1.0, rule=rule, universe=full_universe)
             return result, CombinationStats(0, 0, 1.0)
 
-        # Prune focal elements that have empty intersection with global_bound
+        # Отсекаем фокальные элементы, имеющие пустое пересечение с global_bound
         filtered_sources: List[List[Tuple[int, float]]] = []
         for row in encoded:
             f_row = [(mask & global_bound, v) for mask, v in row if (mask & global_bound) != 0]
@@ -379,13 +370,13 @@ class BitmaskCPEngine:
                 return result, CombinationStats(0, 0, 1.0)
             filtered_sources.append(f_row)
 
-        # Fail-first variable ordering: smallest domain & sparsest masks first
+        # Упорядочивание переменных fail-first: сначала наименьший домен и наиболее разреженные маски
         filtered_sources.sort(
             key=lambda r: (len(r), sum(m.bit_count() for m, _ in r) / len(r))
         )
 
         n = len(filtered_sources)
-        # Precompute suffix intersection of unions: any surviving element must be in suffix_bound[depth]
+        # Предварительно вычисляем суффиксное пересечение объединений: любой сохраняющийся элемент должен входить в suffix_bound[depth]
         suffix_bound = [0] * (n + 1)
         suffix_bound[n] = global_bound
         for i in range(n - 1, -1, -1):
@@ -434,7 +425,7 @@ class BitmaskCPEngine:
         conflict_k: float = 0.0,
         universe: FocalSet | None = None,
     ) -> Tuple[float, CombinationStats]:
-        """Compute Bel(target) via bitmask constraint propagation."""
+        """Вычислить Bel(target) с помощью распространения ограничений на битовых масках."""
         denom = 1.0 - conflict_k
         if denom <= 1e-15:
             raise ValueError("Total conflict (K = 1): belief is undefined.")
@@ -451,8 +442,8 @@ class BitmaskCPEngine:
         if target_mask == 0:
             return 0.0, CombinationStats(0, 0, conflict_k)
 
-        # Every chosen focal set must intersect target_mask;
-        # final intersection must satisfy: (inter != 0) and (inter & ~target_mask == 0)
+        # Каждый выбранный фокальный элемент должен пересекаться с target_mask;
+        # итоговое пересечение должно удовлетворять: (inter != 0) и (inter & ~target_mask == 0)
         filtered_sources: List[List[Tuple[int, float]]] = []
         for row in encoded:
             f_row = [(mask, v) for mask, v in row if (mask & target_mask) != 0]
@@ -467,8 +458,8 @@ class BitmaskCPEngine:
         full_mask = (1 << len(universe_ordered)) - 1
         outside_mask = full_mask ^ target_mask
 
-        # Precompute suffix intersection of masks inside target, and suffix intersection of outside bits
-        # (if an outside bit is forced in ALL remaining focal elements of some source, we can prune early!)
+        # Предварительно вычисляем суффиксное пересечение масок внутри target и суффиксное пересечение внешних битов
+        # (если какой-то внешний бит обязательно присутствует во ВСЕХ оставшихся фокальных элементах источника, ветвь можно отсечь заранее!)
         suffix_target_union = [0] * (n + 1)
         suffix_target_union[n] = target_mask
         suffix_outside_forced = [0] * (n + 1)
@@ -502,7 +493,7 @@ class BitmaskCPEngine:
                 if (nxt & nxt_t_bound) == 0:
                     continue
                 if (nxt & nxt_o_forced) != 0:
-                    # An outside element is guaranteed to survive to the leaf -> cannot be subset of target
+                    # Внешний элемент гарантированно сохранится до листа -> не может быть подмножеством target
                     continue
                 dfs(depth + 1, nxt, cur_prod * f_val)
 
@@ -520,7 +511,7 @@ class BitmaskCPEngine:
         conflict_k: float = 0.0,
         universe: FocalSet | None = None,
     ) -> Tuple[float, CombinationStats]:
-        """Compute Pl(target) via bitmask constraint propagation."""
+        """Вычислить Pl(target) с помощью распространения ограничений на битовых масках."""
         denom = 1.0 - conflict_k
         if denom <= 1e-15:
             raise ValueError("Total conflict (K = 1): plausibility is undefined.")
