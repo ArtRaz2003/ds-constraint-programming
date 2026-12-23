@@ -1,6 +1,5 @@
 """
-Ядро теории Демпстера-Шейфера - реализация основных функций из главы 2
-с интегрированными методами Constraint Programming (CP-SAT и CP-Hybrid на frozenset).
+Ядро теории Демпстера-Шейфера.
 """
 import itertools
 from typing import Set, Dict, List, FrozenSet, Sequence, Tuple
