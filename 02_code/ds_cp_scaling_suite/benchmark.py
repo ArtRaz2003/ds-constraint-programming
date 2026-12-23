@@ -1,11 +1,11 @@
-"""Reproducible benchmark suite combining Kaltsounidis-Karali (2020) and DS-Benchmark (2026).
+"""Воспроизводимый набор бенчмарков, объединяющий методику Constraint Programming и DS-Benchmark.
 
-Runs 4 experiments:
-1. Scaling with number of mass functions n (|U|=20, q=3, sparse intersections).
-2. Sparse vs. Dense regime comparison (showing where CP excels vs. solver overhead).
-3. Direct Bel(A) computation for varying target set sizes (Kaltsounidis-Karali Table 4).
-4. Full 4-step DS-Benchmark pipeline (Discounting -> Dempster -> Yager -> Bel/Pl)
-   with CPU time and peak memory (tracemalloc) profiling.
+Запускает 4 эксперимента:
+1. Масштабирование по числу функций масс n (|U|=20, q=3, разреженные пересечения).
+2. Сравнение разреженного и плотного режимов (демонстрация преимуществ CP и накладных расходов решателя).
+3. Прямой расчёт Bel(A) для различных размеров целевого множества (таблица 4 из Kaltsounidis-Karali).
+4. Полный 4-шаговый конвейер DS-Benchmark (дисконтирование -> Демпстер -> Ягер -> Bel/Pl)
+   с профилированием процессорного времени и пикового потребления памяти (tracemalloc).
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
 
 def _measure(fn) -> Tuple[float, float, object]:
-    """Return (elapsed_ms, peak_kb, result)."""
+    """Возвращает кортеж (время_мс, пиковая_память_КБ, результат)."""
     tracemalloc.start()
     t0 = time.perf_counter()
     res = fn()
@@ -48,7 +48,7 @@ def _measure(fn) -> Tuple[float, float, object]:
 
 
 def run_exp1_scaling_n() -> List[Dict[str, object]]:
-    """Experiment 1: Scaling with number of mass functions n (|U|=20, q=3, sparse)."""
+    """Эксперимент 1: масштабирование по числу функций масс n (|U|=20, q=3, разреженный режим)."""
     rows: List[Dict[str, object]] = []
     adapters = [
         GenerateAndTestAdapter(),
@@ -66,7 +66,7 @@ def run_exp1_scaling_n() -> List[Dict[str, object]]:
             seed=100 + n,
         )
         for adapter in adapters:
-            # Skip Generate-and-Test beyond n=12 (3^13 = 1.59M combinations)
+            # Пропускаем Generate-and-Test при n > 12 (3^13 = 1,59 млн комбинаций)
             if isinstance(adapter, GenerateAndTestAdapter) and n > 12:
                 continue
             ms, peak_kb, (_, stats) = _measure(
@@ -91,7 +91,7 @@ def run_exp1_scaling_n() -> List[Dict[str, object]]:
 
 
 def run_exp2_density() -> List[Dict[str, object]]:
-    """Experiment 2: Sparse vs Dense intersections (|U|=20, n=8, q=3)."""
+    """Эксперимент 2: сравнение разреженных и плотных пересечений (|U|=20, n=8, q=3)."""
     rows: List[Dict[str, object]] = []
     adapters = [
         GenerateAndTestAdapter(),
@@ -138,7 +138,7 @@ def run_exp2_density() -> List[Dict[str, object]]:
 
 
 def run_exp3_direct_belief() -> List[Dict[str, object]]:
-    """Experiment 3: Direct Bel(A) for subsets A of varying size (|U|=20, n=10, q=3)."""
+    """Эксперимент 3: прямой расчёт Bel(A) для подмножеств A разного размера (|U|=20, n=10, q=3)."""
     rows: List[Dict[str, object]] = []
     gt = GenerateAndTestEngine()
     cp = OrToolsCPEngine()
@@ -180,7 +180,7 @@ def run_exp3_direct_belief() -> List[Dict[str, object]]:
 
 
 def run_exp4_4step_pipeline() -> List[Dict[str, object]]:
-    """Experiment 4: Full 4-step DS-Benchmark pipeline (Discounting + Dempster + Yager + Bel/Pl)."""
+    """Эксперимент 4: полный 4-шаговый конвейер DS-Benchmark (дисконтирование + Демпстер + Ягер + Bel/Pl)."""
     rows: List[Dict[str, object]] = []
     adapters = [
         GenerateAndTestAdapter(),
@@ -260,7 +260,7 @@ def plot_results(
         "Bitmask CP": "#2ca02c",
     }
 
-    # Panel 1: Exp 1 scaling with n (log scale)
+    # Панель 1: эксперимент 1 — масштабирование по n (логарифмическая шкала)
     ax = axes[0, 0]
     for adapter in (
         "Generate-and-Test (baseline)",
@@ -278,7 +278,7 @@ def plot_results(
     ax.set_ylabel("Время (мс, лог. шкала)")
     ax.legend(fontsize=8)
 
-    # Panel 2: Exp 2 Sparse vs Dense
+    # Панель 2: эксперимент 2 — разреженный и плотный режимы
     ax = axes[0, 1]
     regimes = list(dict.fromkeys(r["regime"] for r in exp2))
     adapters_order = [
@@ -302,7 +302,7 @@ def plot_results(
     ax.set_ylabel("Время (мс, лог. шкала)")
     ax.legend(fontsize=8)
 
-    # Panel 3: Exp 3 Direct Belief Bel(A)
+    # Панель 3: эксперимент 3 — прямой расчёт меры доверия Bel(A)
     ax = axes[1, 0]
     for name in ("Generate-and-Test", "CP-SAT (OR-Tools)", "Bitmask CP"):
         sub = [r for r in exp3 if r["adapter"] == name]
@@ -315,7 +315,7 @@ def plot_results(
     ax.set_ylabel("Время (мс, лог. шкала)")
     ax.legend(fontsize=8)
 
-    # Panel 4: Exp 4 Full 4-step pipeline (Time + Memory)
+    # Панель 4: эксперимент 4 — полный 4-шаговый конвейер (время + память)
     ax = axes[1, 1]
     names = [str(r["adapter"]) for r in exp4]
     short_names = ["Gen & Test", "Pairwise\nfrozenset", "CP-SAT\n(OR-Tools)", "Bitmask CP"]
