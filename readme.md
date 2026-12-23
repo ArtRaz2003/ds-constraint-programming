@@ -35,7 +35,6 @@
 ├── 02_code/                          # Программный код и зависимости
 │   ├── requirements.txt              # Базовые зависимости (Python 3.10+)
 │   ├── ds_benchmark_cp_addon/        # Модуль интеграции в DS-Benchmark
-│   │   ├── INSTALL_INTO_DS_BENCHMARK.md          # Инструкция по установке поверх DS-Benchmark
 │   │   ├── src/
 │   │   │   ├── core/
 │   │   │   │   ├── cp_dempster_core.py           # Ядро OrToolsCPEngine и BitmaskCPEngine
@@ -77,7 +76,6 @@ pip install -r requirements.txt
 pip install -r ../02_code/requirements.txt pytest
 
 # Скопировать содержимое 02_code/ds_benchmark_cp_addon/ поверх корня DS-Benchmark
-# (подробнее — в 02_code/ds_benchmark_cp_addon/INSTALL_INTO_DS_BENCHMARK.md)
 
 # Юнит-тесты, иллюстративное демо (JSON + CSV) и целевые стресс-тесты
 python -m pytest tests/test_cp_adapters_dass.py
