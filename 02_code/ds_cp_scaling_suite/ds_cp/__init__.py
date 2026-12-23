@@ -1,4 +1,4 @@
-"""Constraint Programming extensions for Dempster-Shafer Theory frameworks."""
+"""Расширения на основе программирования в ограничениях для фреймворков теории Демпстера — Шейфера."""
 
 from .types import FocalSet, MassFunction, discount_mass, validate_mass_function
 from .baseline import GenerateAndTestEngine, PairwiseSetEngine, belief, plausibility
