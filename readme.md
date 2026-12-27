@@ -78,7 +78,7 @@ pip install -r requirements.txt
 pip install -r ../02_code/requirements.txt pytest
 
 # Скопировать содержимое 02_code/ds_benchmark_cp_addon/ поверх корня DS-Benchmark
-cp -r ../02_code/ds_benchmark_cp_addon/. .
+xcopy ..\02_code\ds_benchmark_cp_addon\* . /E /I /Y
 
 # Юнит-тесты, иллюстративное демо (JSON + CSV) и целевые стресс-тесты
 python -m pytest tests/test_cp_adapters_dass.py
