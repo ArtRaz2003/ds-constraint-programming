@@ -20,7 +20,7 @@
 
 ## Быстрое разворачивание (Code Review)
 
-1. Клонируйте официальный репозиторий `DS-Benchmark` и скопируйте содержимое `code/ds_benchmark_cp_addon/` в его корень (с заменой `src/core/dempster_core.py` и `src/adapters/factory.py`):
+1. Клонируйте официальный репозиторий `DS-Benchmark` и скопируйте содержимое `02_code/ds_benchmark_cp_addon/` в его корень (с заменой `src/core/dempster_core.py` и `src/adapters/factory.py`):
    ```bash
    git clone https://github.com/DM-groups/DS-Benchmark.git
    cd DS-Benchmark
