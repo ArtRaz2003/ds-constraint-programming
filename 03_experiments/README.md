@@ -6,3 +6,4 @@
 - `exp_03_direct_belief/` — эксперимент 3 (прямой расчёт Bel(A) для |A| ∈ {2, 5, 10, 15, 20} при n = 10): входной JSON с целевыми множествами и метрики `exp3_metrics.csv`.
 - `exp_04_4step_pipeline/` — эксперимент 4 (полный 4-шаговый конвейер при n = 8): входной JSON, метрики `exp4_metrics.csv` и выход конвейера `exp4_pipeline_output.json`.
 - `exp_05_ds_benchmark_32_tests/` — эксперимент 5 (официальный `DS-Benchmark`, 32 теста): образцы входных DASS-файлов, инструкция генерации, сводная таблица `ds_benchmark_32_summary.csv` и графики отчёта.
+- `exp_06_unified_5_approaches/` — эксперимент 6 (единая финальная серия для всех 5 подходов — DSha, dsha_cp_hybrid, cp_bitmask, cp_sat, dsha_cp_sat): таблица масштабирования и плотности scaling_5_approaches.csv, отчёты постобработки 32 тестов DS-Benchmark в `processed_results/` (comparison_report, postprocessing_analysis) и итоговые графики отчёта (fig_4_1_5approaches.png.png, fig_4_2_5approaches.png.png).
