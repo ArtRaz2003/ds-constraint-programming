@@ -31,7 +31,6 @@
 
 ```text
 .
-├── 01_report/                        # Отчёт по работе и исходный код LaTeX
 ├── 02_code/                          # Программный код и зависимости
 │   ├── requirements.txt              # Базовые зависимости (Python 3.10+)
 │   ├── ds_benchmark_cp_addon/        # Модуль интеграции в DS-Benchmark
@@ -61,7 +60,6 @@
 │       ├── scaling_5_approaches.csv              # Результаты масштабирования (n=6..14) и плотности (n=8)
 │       ├── fig_4_1_5approaches.png               # График времени выполнения 4-шагового конвейера (рис. 4.1)
 │       └── fig_4_2_5approaches.png               # График масштабирования и плотности (рис. 4.2)
-├── presentation/                     # Презентация к защите
 ├── LICENSE.md                        # Лицензия MIT
 └── readme.md                         # Описание проекта
 ```
@@ -69,6 +67,10 @@
 ## Быстрое развёртывание (Python 3.10+)
 
 ```bash
+Клонирование репозитория работы
+git clone https://github.com/ArtRaz2003/ds-constraint-programming.git
+cd ds-constraint-programming
+
 # 1. Интеграция аддона в чистый DS-Benchmark
 git clone https://github.com/DM-groups/DS-Benchmark.git
 cd DS-Benchmark
@@ -76,6 +78,7 @@ pip install -r requirements.txt
 pip install -r ../02_code/requirements.txt pytest
 
 # Скопировать содержимое 02_code/ds_benchmark_cp_addon/ поверх корня DS-Benchmark
+cp -r ../02_code/ds_benchmark_cp_addon/. .
 
 # Юнит-тесты, иллюстративное демо (JSON + CSV) и целевые стресс-тесты
 python -m pytest tests/test_cp_adapters_dass.py
@@ -90,12 +93,9 @@ python scripts/run_scaling_5_approaches.py
 python scripts/generate_test_data.py
 python scripts/run_profiling_pipeline.py --libraries our,cp_bitmask,cp_sat,dsha_cp_hybrid,dsha_cp_sat
 
-# Постобработка результатов профилирования (сравнение точности, времени и памяти)
-python scripts/compare_profiling_results.py \
-  --reference our \
-  --libraries cp_bitmask,cp_sat,dsha_cp_hybrid,dsha_cp_sat
-python scripts/analyze_profiling_postprocessing.py \
-  --libraries our,cp_bitmask,cp_sat,dsha_cp_hybrid,dsha_cp_sat
+# Повторная постобработка результатов (при необходимости отдельно от пайплайна)
+python scripts/processing/compare_profiling_results.py --reference our --libraries cp_bitmask,cp_sat,dsha_cp_hybrid,dsha_cp_sat
+python scripts/processing/analyze_profiling_postprocessing.py --libraries our,cp_bitmask,cp_sat,dsha_cp_hybrid,dsha_cp_sat
 
 # 2. Автономный пакет (ds_cp_scaling_suite)
 cd ../02_code/ds_cp_scaling_suite
