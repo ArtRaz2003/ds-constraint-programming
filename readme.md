@@ -67,7 +67,7 @@
 ## Быстрое развёртывание (Python 3.10+)
 
 ```bash
-Клонирование репозитория работы
+# Клонирование репозитория работы
 git clone https://github.com/ArtRaz2003/ds-constraint-programming.git
 cd ds-constraint-programming
 
